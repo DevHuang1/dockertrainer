@@ -219,22 +219,43 @@ window.addEventListener('pagehide', () => {
   }).catch(() => {});
 });
 
+const levelRank = { Beginner: 0, Intermediate: 1, Advanced: 2 };
+function visibleTrackLabs(track) {
+  if (track.id !== 'practice') return track.labs;
+  const seen = new Set();
+  return track.labs
+    .filter(lab => !state.completed.has(lab.id))
+    .sort((left, right) => (levelRank[left.level] ?? 9) - (levelRank[right.level] ?? 9) ||
+      (left.minutes || 0) - (right.minutes || 0) ||
+      left.title.localeCompare(right.title))
+    .filter(lab => {
+      const key = lab.title.split(' · ')[0];
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .slice(0, 3);
+}
+
 function renderNavigation() {
   $('tracks').innerHTML = state.tracks.map(track => {
     const active = track === state.track;
     const expanded = state.expandedTracks.has(track.id);
+    const shown = expanded ? visibleTrackLabs(track) : [];
     return `<div class="track-group">
       <button class="track" type="button" data-track="${track.id}" aria-expanded="${expanded}" aria-controls="track-${track.id}">
         <span class="track-icon ${track.color}">${icon(track.icon, 17)}</span>
         <span class="track-name">${escape(track.title)}</span>
         <span class="track-end">${icon(expanded ? 'down' : 'chevron', 14)}</span>
       </button>
-      <div class="track-labs" id="track-${track.id}" ${expanded ? '' : 'hidden'}>${(expanded ? track.labs : []).map(lab => {
+      <div class="track-labs" id="track-${track.id}" ${expanded ? '' : 'hidden'}>
+        ${track.id === 'practice' ? `<p class="track-note">${shown.length ? count(shown.length, 'easiest remaining drill') : 'All practice drills complete'}</p>` : ''}
+        ${shown.map(lab => {
         const completed = state.completed.has(lab.id);
         return `<button class="lab-link" type="button" data-lab="${lab.id}" ${lab === state.lab ? 'aria-current="page"' : ''}>
           ${completed ? '<span class="finished-icon" aria-label="Completed">' + icon('check', 12) + '</span>' : '<i class="lab-dot"></i>'}
-          <span>${escape(lab.title)}</span></button>`;
-      }).join('')}${active ? '<button class="browse-track" data-library="'+track.id+'">Browse '+track.labs.length+' exercises</button>' : ''}</div>
+          <span>${escape(lab.title)}${track.id === 'practice' && lab.topic ? `<small class="lab-sub">${escape(lab.level)} · ${escape(lab.topic)}</small>` : ''}</span></button>`;
+      }).join('')}${active || track.id === 'practice' ? '<button class="browse-track" data-library="'+track.id+'">Browse '+track.labs.length+' exercises</button>' : ''}</div>
     </div>`;
   }).join('');
   const ids = state.tracks.filter(track => track.core !== false).flatMap(track => track.labs.map(lab => lab.id));
