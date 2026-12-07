@@ -634,3 +634,6 @@ html[data-mode="dark"] .step-answer-box pre { color: #d8e6f8; }
 html[data-mode="dark"] #lab-description,
 html[data-mode="dark"] .guide-intro { color: var(--muted); }
 html[data-mode="dark"] .command-code .token-command { color: var(--accent); }
+html[data-mode="dark"] .command-code .token-flag { color: #f3c688; }
+html[data-mode="dark"] .command-code .token-string { color: #8edbb8; }
+html[data-mode="dark"] .connection { background: var(--surface); border-color: var(--line); }
