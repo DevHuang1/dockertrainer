@@ -589,3 +589,19 @@ html[data-mode="dark"] .step-command .step-label { color: var(--accent); backgro
   .app { display: block; }
   .lab-panels { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Keep the guide actions visible while the steps scroll independently. */
+.panel.guide { display: flex; flex-direction: column; max-height: min(78dvh, 760px); }
+.panel.guide .guide-steps {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+@media (min-width: 1351px) {
+  .panel.guide { position: sticky; top: 18px; max-height: calc(100dvh - 36px); }
+}
+@media (max-width: 790px) {
+  .panel.guide { max-height: 70dvh; }
+}
