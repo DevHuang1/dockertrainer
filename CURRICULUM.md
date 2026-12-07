@@ -72,13 +72,15 @@ They were useful for repetition, but they did not test project judgment, failure
 - Audit UFW firewall rules before launch
 - Fix a 502 Bad Gateway on a reverse proxy
 
-### Real-World Projects (6)
+### Real-World Projects (8)
 - **Make a Compose stack production-ready** — named volume, health check, restart policy, live container inspection, persistence proof. Requires Docker Compose.
 - **Run a checkout incident game day** — alert/log/metric correlation, error-rate calculation, mitigation choice, timeline, postmortem, action items.
 - **Resolve a checkout merge conflict and tag a release** — real branches, conflict resolution, release test, annotated tag. Requires Git.
 - **Restore a PostgreSQL database after data loss** — disposable container, schema/seed, `pg_dump`, truncate, restore, verified receipt. Requires Docker.
 - **Cut a status page over to HTTPS** — Nginx TLS listener, HTTP redirect, health endpoint, live curl verification. Requires Docker Compose.
 - **Wire a checkout metric into Prometheus** — scrape job, target health, counter query, handoff receipt. Requires Docker Compose.
+- **Recover a stuck local service port** — address-in-use diagnosis, lsof ownership, process stop, port move, HTTP verification.
+- **Back up and verify your Stacklab state** — discover the live PostgreSQL container, `pg_dump`, disposable restore, source/restore count comparison, receipt. Requires Docker.
 
 ## Research basis
 

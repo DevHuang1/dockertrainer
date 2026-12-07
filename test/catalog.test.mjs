@@ -32,8 +32,8 @@ test('catalog has unique, complete exercise metadata', () => {
   }
   const coreCount = tracks.filter(track => track.core !== false)
     .flatMap(track => track.labs).length;
-  assert.equal(coreCount, 37);
-  assert.equal(count, 1037);
+  assert.equal(coreCount, 39);
+  assert.equal(count, 1039);
   assert.equal(labs.size, count);
 });
 
