@@ -66,6 +66,8 @@ The database tables are created automatically on first start.
 
 Use **Exercise library** to search by topic, level, or progress. **Ready on this machine** filters out labs with missing runtimes. On a small screen, open the learning tracks menu for the **Command bank** and **Activity tracker**. In the command bank, reveal a command, copy it, or open its related exercise. The tracker lets you revisit recent work. **Appearance** controls display mode, interface accents, and terminal colors.
 
+Drag the edge of the left learning-tracks sidebar, the left edge of the lab guide on wide screens, or the bottom edge of the terminal to resize the panes. Pane sizes are remembered in this browser.
+
 ## Practice environments
 
 - **Linux Essentials** covers file paths, pipelines, redirection, and permissions. By default these commands run in your host shell. With Docker Engine, Docker Desktop, or another supported local Docker context available, open **Environment** and choose **Use Ubuntu shell** to run Linux labs in Ubuntu with the lab directory mounted at `/workspace`. The first start may pull the Ubuntu image.

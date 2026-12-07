@@ -641,3 +641,37 @@ html[data-mode="dark"] .command-code .token-command { color: var(--accent); }
 html[data-mode="dark"] .command-code .token-flag { color: #f3c688; }
 html[data-mode="dark"] .command-code .token-string { color: #8edbb8; }
 html[data-mode="dark"] .connection { background: var(--surface); border-color: var(--line); }
+
+/* Resizable panes */
+:root { --sidebar-width: 256px; --right-rail-width: 344px; }
+.app { position: relative; }
+.sidebar, .lab-panels, .workbench { position: relative; }
+.pane-resizer { position: absolute; z-index: 30; touch-action: none; }
+.sidebar-resizer { top: 0; left: calc(var(--sidebar-width) - 3px); width: 7px; height: 100vh; cursor: col-resize; }
+.rail-resizer { top: 0; left: -3px; width: 7px; height: 100%; cursor: col-resize; display: none; }
+.bench-resizer { left: 0; right: 0; bottom: 0; height: 8px; cursor: row-resize; }
+.pane-resizer::after {
+  content: ""; position: absolute; border-radius: 999px; background: transparent;
+  transition: background .15s ease;
+}
+.sidebar-resizer::after, .rail-resizer::after {
+  top: 50%; left: 50%; width: 2px; height: 46px; transform: translate(-50%, -50%);
+}
+.bench-resizer::after { left: 50%; bottom: 3px; width: 46px; height: 2px; transform: translateX(-50%); }
+.pane-resizer:hover::after, .pane-resizer:focus-visible::after, .pane-resizer.is-dragging::after { background: var(--accent); }
+.pane-resizer:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+body.resizing-col, body.resizing-col * { cursor: col-resize !important; user-select: none; }
+body.resizing-row, body.resizing-row * { cursor: row-resize !important; user-select: none; }
+
+@media (max-width: 1190px) { :root { --sidebar-width: 220px; } }
+@media (max-width: 1000px) { :root { --sidebar-width: 194px; } }
+@media (min-width: 791px) {
+  .app { grid-template-columns: var(--sidebar-width) minmax(0, 1fr); }
+  .sidebar-resizer { display: block; }
+}
+@media (max-width: 790px) { .sidebar-resizer { display: none; } }
+@media (min-width: 1351px) {
+  .lab-grid { grid-template-columns: minmax(0, 1fr) var(--right-rail-width); }
+  .rail-resizer { display: block; }
+}
+.expanded .bench-resizer, .expanded .rail-resizer, .expanded .sidebar-resizer { display: none; }

@@ -115,6 +115,108 @@ const fit = new window.FitAddon.FitAddon();
 terminal.loadAddon(fit);
 terminal.open($('terminal'));
 
+const layoutKey = 'stacklab.layout.v1';
+const appShell = document.querySelector('.app');
+const layout = (() => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(layoutKey));
+    return saved && typeof saved === 'object' ? saved : {};
+  } catch { return {}; }
+})();
+const clampLayout = (value, min, max) => Math.min(max, Math.max(min, value));
+function saveLayout() {
+  try { localStorage.setItem(layoutKey, JSON.stringify(layout)); } catch {}
+}
+function updateSeparatorValues() {
+  const sidebar = document.querySelector('.sidebar')?.getBoundingClientRect().width;
+  const rail = document.querySelector('.lab-panels')?.getBoundingClientRect().width;
+  const bench = document.querySelector('.workbench')?.getBoundingClientRect().height;
+  if (sidebar) document.querySelector('[data-resize="sidebar"]')?.setAttribute('aria-valuenow', String(Math.round(sidebar)));
+  if (rail) document.querySelector('[data-resize="rail"]')?.setAttribute('aria-valuenow', String(Math.round(rail)));
+  if (bench) document.querySelector('[data-resize="bench"]')?.setAttribute('aria-valuenow', String(Math.round(bench)));
+}
+function applyLayout() {
+  if (Number.isFinite(Number(layout.sidebar))) appShell.style.setProperty('--sidebar-width', clampLayout(Number(layout.sidebar), 180, 420) + 'px');
+  if (Number.isFinite(Number(layout.rail))) appShell.style.setProperty('--right-rail-width', clampLayout(Number(layout.rail), 280, 620) + 'px');
+  if (Number.isFinite(Number(layout.bench))) document.documentElement.style.setProperty('--bench-height', clampLayout(Number(layout.bench), 420, Math.max(500, innerHeight - 100)) + 'px');
+  updateSeparatorValues();
+}
+function setPaneSize(kind, delta) {
+  if (kind === 'sidebar') {
+    const current = document.querySelector('.sidebar')?.getBoundingClientRect().width || 256;
+    const width = clampLayout(current + delta, 180, Math.min(420, innerWidth * 0.45));
+    appShell.style.setProperty('--sidebar-width', width + 'px');
+    layout.sidebar = width;
+  } else if (kind === 'rail') {
+    const current = document.querySelector('.lab-panels')?.getBoundingClientRect().width || 344;
+    const width = clampLayout(current - delta, 280, Math.min(620, innerWidth * 0.55));
+    appShell.style.setProperty('--right-rail-width', width + 'px');
+    layout.rail = width;
+  } else {
+    const current = document.querySelector('.workbench')?.getBoundingClientRect().height || 560;
+    const height = clampLayout(current + delta, 420, Math.max(500, innerHeight - 100));
+    document.documentElement.style.setProperty('--bench-height', height + 'px');
+    layout.bench = height;
+  }
+  updateSeparatorValues();
+  resize();
+  saveLayout();
+}
+
+applyLayout();
+window.addEventListener('resize', updateSeparatorValues);
+
+for (const handle of document.querySelectorAll('[data-resize]')) {
+  handle.addEventListener('pointerdown', event => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    const kind = handle.dataset.resize;
+    const startX = event.clientX;
+    const startY = event.clientY;
+    const sidebar = document.querySelector('.sidebar')?.getBoundingClientRect().width || 0;
+    const rail = document.querySelector('.lab-panels')?.getBoundingClientRect().width || 0;
+    const bench = document.querySelector('.workbench')?.getBoundingClientRect().height || 0;
+    try { handle.setPointerCapture(event.pointerId); } catch {}
+    handle.classList.add('is-dragging');
+    document.body.classList.add(kind === 'bench' ? 'resizing-row' : 'resizing-col');
+    const move = moveEvent => {
+      if (kind === 'sidebar') {
+        const width = clampLayout(sidebar + moveEvent.clientX - startX, 180, Math.min(420, innerWidth * 0.45));
+        appShell.style.setProperty('--sidebar-width', width + 'px');
+        layout.sidebar = width;
+      } else if (kind === 'rail') {
+        const width = clampLayout(rail - (moveEvent.clientX - startX), 280, Math.min(620, innerWidth * 0.55));
+        appShell.style.setProperty('--right-rail-width', width + 'px');
+        layout.rail = width;
+      } else {
+        const height = clampLayout(bench + moveEvent.clientY - startY, 420, Math.max(500, innerHeight - 100));
+        document.documentElement.style.setProperty('--bench-height', height + 'px');
+        layout.bench = height;
+      }
+      updateSeparatorValues();
+      resize();
+    };
+    const end = () => {
+      handle.classList.remove('is-dragging');
+      document.body.classList.remove('resizing-col', 'resizing-row');
+      handle.removeEventListener('pointermove', move);
+      saveLayout();
+    };
+    handle.addEventListener('pointermove', move);
+    handle.addEventListener('pointerup', end, { once: true });
+    handle.addEventListener('pointercancel', end, { once: true });
+  });
+  handle.addEventListener('keydown', event => {
+    const kind = handle.dataset.resize;
+    const horizontal = kind !== 'bench';
+    const negative = horizontal ? 'ArrowLeft' : 'ArrowUp';
+    const positive = horizontal ? 'ArrowRight' : 'ArrowDown';
+    if (event.key !== negative && event.key !== positive) return;
+    event.preventDefault();
+    setPaneSize(kind, event.key === negative ? -(event.shiftKey ? 32 : 12) : (event.shiftKey ? 32 : 12));
+  });
+}
+
 async function api(path, { lab, method = 'GET', data, name } = {}) {
   const url = new URL('/api/' + path, location.origin);
   if (lab) url.searchParams.set('lab', lab);
