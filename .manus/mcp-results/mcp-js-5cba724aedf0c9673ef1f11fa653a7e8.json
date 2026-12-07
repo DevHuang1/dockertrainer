@@ -1,5 +1,0 @@
-In-app Browser JS state was reset; rebuild state before continuing.
-Browser dialog pending; cell stopped. Inspect iab.listTabs() and handle the exact dialog in a new cell; do not replay the triggering action.
-PENDING_DIALOG browser_click
-The page is blocked by a JavaScript dialog; its text is in control.pendingDialog (screenshots cannot capture it). Do not retry the interrupted action. Handle it with tab.handleDialog({ dialogId, action }) (MCP: browser_handle_dialog), then take a screenshot to check the page.
-{"control":{"documentRevision":"rev_039a3c97-deac-4b65-a5c4-45d8a3be8270","pendingDialog":{"defaultPrompt":"","dialogId":"dialog_475f712c-f244-4a7a-8d70-7cba6139443e","message":"Reset “Find and fix a missing file” to its starter files? Your completion history will be kept, but all lab workspace changes will be lost.","type":"confirm"},"requiresSnapshot":true,"status":"pending_dialog","tabId":"tab_a62bbd26-e58f-4072-b63c-c0139ef867fc"},"data":{"receipt":{"action":"browser_click","outcome":"pending_dialog"}},"kind":"success","schema":"manus.browser/v1"}

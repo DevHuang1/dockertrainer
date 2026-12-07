@@ -2,3 +2,5 @@ node_modules/
 .stacklab/
 .DS_Store
 __pycache__/
+
+.manus/
