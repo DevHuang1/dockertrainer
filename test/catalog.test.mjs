@@ -32,8 +32,8 @@ test('catalog has unique, complete exercise metadata', () => {
   }
   const coreCount = tracks.filter(track => track.core !== false)
     .flatMap(track => track.labs).length;
-  assert.equal(coreCount, 39);
-  assert.equal(count, 1039);
+  assert.equal(coreCount, 100);
+  assert.equal(count, 1100);
   assert.equal(labs.size, count);
 });
 
@@ -51,5 +51,5 @@ test('every declared solution component passes its checker', async () => {
       assert.equal(result.passed, true, `${lab.id}/${solution.name}: ${result.message}`);
     }
   }
-  assert.equal(components, 1031);
+  assert.equal(components, 1092);
 });

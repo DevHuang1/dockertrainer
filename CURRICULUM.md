@@ -27,6 +27,8 @@ They were useful for repetition, but they did not test project judgment, failure
 
 ## Lab map
 
+The 100-lab core includes the original scenario labs, 8 Real-World Projects, and 61 production-readiness reviews across Docker, Kubernetes, CI/CD, Git, Cloud & Infrastructure, Observability, Networking, and Databases.
+
 ### Linux Essentials (4)
 - Find and fix a missing file
 - Filter application logs
