@@ -645,7 +645,7 @@ html[data-mode="dark"] .connection { background: var(--surface); border-color: v
 /* Resizable panes */
 :root { --sidebar-width: 256px; --right-rail-width: 344px; }
 .app { position: relative; }
-.sidebar, .lab-panels, .workbench { position: relative; }
+.lab-panels, .workbench { position: relative; }
 .pane-resizer { position: absolute; z-index: 30; touch-action: none; }
 .sidebar-resizer { top: 0; left: calc(var(--sidebar-width) - 3px); width: 7px; height: 100vh; cursor: col-resize; }
 .rail-resizer { top: 0; left: -3px; width: 7px; height: 100%; cursor: col-resize; display: none; }
