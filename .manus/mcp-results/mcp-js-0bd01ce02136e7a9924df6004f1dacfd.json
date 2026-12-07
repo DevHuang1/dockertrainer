@@ -1,0 +1,7 @@
+In-app Browser JS state was preserved. Completed actions were not rolled back; refresh stale UI handles and continue only the remaining work.
+{"code":"NAVIGATION_FAILED","method":"browser_open_tab","callIndex":1,"nextAction":"inspect_before_retry"}
+ERROR NAVIGATION_FAILED
+{"control":{"documentRevision":"rev_1b865d69-6827-4091-8a3d-de65c84a9ef3","error":{"code":"NAVIGATION_FAILED","retryable":false},"requiresSnapshot":false,"status":"error","tabId":"tab_4ff46fa1-0a88-4b0c-a83a-b5f52f9e4087"},"kind":"error","page":{"contentTrust":"untrusted","url":"http://127.0.0.1:4173/"},"schema":"manus.browser/v1","warnings":["ERR_CONNECTION_REFUSED (-102)"]}
+ERROR NAVIGATION_FAILED
+{"control":{"documentRevision":"rev_1b865d69-6827-4091-8a3d-de65c84a9ef3","error":{"code":"NAVIGATION_FAILED","retryable":false},"requiresSnapshot":false,"status":"error","tabId":"tab_4ff46fa1-0a88-4b0c-a83a-b5f52f9e4087"},"kind":"error","page":{"contentTrust":"untrusted","url":"http://127.0.0.1:4173/"},"schema":"manus.browser/v1","warnings":["ERR_CONNECTION_REFUSED (-102)"]}
+Post-cell observation unavailable. Execution status is unchanged; effects may be partial or uncertain. Observe before continuing; do not replay completed or uncertain actions. No reusable browser observation target is available.

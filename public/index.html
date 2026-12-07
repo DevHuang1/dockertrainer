@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta name="description" content="Practice Linux, Docker, Kubernetes and CI/CD in a live DevOps workspace.">
+  <title>Stacklab · DevOps Practice</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/vendor/xterm.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/vendor/xterm.js"></script>
+  <script defer src="/vendor/fit.js"></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Learning tracks">
+      <a class="brand" href="#missing-file" aria-label="Stacklab home">
+        <img src="/favicon.svg" width="40" height="40" alt="">
+        <span><strong>Stacklab</strong><small>DevOps practice</small></span>
+      </a>
+      <div class="study-links"><button class="button" data-study="bank">Command bank</button><button class="button" data-study="activity">Activity tracker</button></div>
+      <div class="track-label">LEARNING TRACKS</div>
+      <nav class="tracks" id="tracks"></nav>
+      <div class="sidebar-bottom">
+        <div class="progress-card">
+          <div class="progress-title"><span id="progress-icon"></span><strong>Your progress</strong><span id="progress-count">…</span></div>
+          <div class="progress-meter" role="progressbar" aria-label="Labs completed" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span></span></div>
+          <p id="progress-label">Loading progress…</p>
+        </div>
+        <button class="local-switch" type="button" data-environment>
+          <span class="local-icon" id="local-icon"></span>
+          <span><strong>Local workspace</strong><small id="platform">Checking environment</small></span>
+          <span class="local-chevron" id="local-chevron"></span>
+        </button>
+      </div>
+    </aside>
+    <div class="page">
+      <header class="topbar">
+        <div class="breadcrumbs">
+          <button type="button" class="button icon-button nav-toggle" id="nav-toggle" aria-label="Toggle learning tracks" aria-expanded="false" aria-controls="sidebar"></button>
+          <span class="crumb-root">Workspace</span><span class="crumb-sep" id="crumb-sep"></span><strong id="crumb-track">Linux Essentials</strong>
+        </div>
+        <div class="top-actions"><button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false"><span class="theme-toggle-copy">Dark mode</span><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span></button><button class="button" id="appearance-open" type="button" aria-haspopup="dialog">Appearance</button><button class="button library-launch" type="button" data-library>Exercise library</button>
+          <span class="connection" id="connection" data-state="idle" role="status"><i></i><span>Connecting shell</span></span>
+          <button type="button" class="button environment-button" data-environment id="environment-button"></button>
+        </div>
+      </header>
+      <main class="main" id="main">
+        <section class="lab-intro" aria-labelledby="lab-title">
+          <div class="lab-meta"><span id="lab-number" class="lab-number"></span><span class="meta-divider"></span><span id="lab-level"></span><span class="meta-time" id="lab-time"></span></div>
+          <h1 id="lab-title">Loading your workspace…</h1>
+          <p id="lab-description"></p>
+          <div class="lab-shortcuts"><button class="button" data-jump="guide-heading">View instructions</button><button class="button" data-jump="inspector-heading">Inspect an error</button></div>
+          <div class="runtime-banner" id="runtime-banner" hidden></div>
+        </section>
+        <div class="lab-grid">
+          <section class="workspace" id="workspace" aria-label="Command and file workspace">
+            <div class="workbench">
+              <div class="workbench-top">
+                <div class="work-tabs" role="tablist" aria-label="Workspace tools">
+                  <button type="button" id="terminal-tab" role="tab" aria-selected="true" aria-controls="terminal-panel"></button>
+                  <button type="button" id="editor-tab" role="tab" aria-selected="false" aria-controls="editor-panel"></button>
+                </div>
+                <div class="work-tools"><button type="button" id="expand-workspace" aria-pressed="false" title="Expand workspace">Expand</button><div id="term-tools">
+                  <button type="button" id="clear-term" title="Clear terminal view" aria-label="Clear terminal view"></button>
+                  <button type="button" id="restart-term" title="Restart shell" aria-label="Restart shell"></button></div>
+                </div>
+              </div>
+              <div class="workbench-body" id="terminal-panel" role="tabpanel" aria-labelledby="terminal-tab">
+                <div id="terminal"></div>
+                <button type="button" class="button reconnect" id="reconnect" hidden>Restart shell</button>
+              </div>
+              <div class="workbench-body editor-panel" id="editor-panel" role="tabpanel" aria-labelledby="editor-tab" hidden>
+                <div class="editor-toolbar">
+                  <div class="file-controls">
+                    <label class="file-select" aria-label="Workspace files"><span id="file-icon"></span><select id="files" aria-label="Workspace files"><option>Choose a file</option></select><span id="file-select-icon"></span></label>
+                    <button class="editor-icon" type="button" id="reload-files" title="Refresh files from disk" aria-label="Refresh files from disk"></button>
+                    <button class="editor-icon" type="button" id="new-file" title="Create file" aria-label="Create file"></button>
+                  </div>
+                  <div class="editor-actions">
+                    <button type="button" id="validate-file" class="editor-action">Validate YAML</button>
+                    <button type="button" id="save-file" class="editor-action primary-editor"></button>
+                  </div>
+                </div>
+                <div class="editor-empty" id="editor-empty"><span id="editor-empty-icon"></span><strong>Choose a workspace file</strong><p>Open a file to edit it, or create a new one.</p><button class="editor-action" type="button" id="empty-new-file">New file</button></div>
+                <div class="editor-surface" id="editor-surface" hidden>
+                  <pre class="line-numbers" id="line-numbers" aria-hidden="true"></pre>
+                  <div class="editor-input">
+                    <pre class="highlight" id="highlight" aria-hidden="true"></pre>
+                    <textarea id="editor" aria-label="File contents" autocomplete="off" autocapitalize="off" spellcheck="false" wrap="off"></textarea>
+                  </div>
+                </div>
+                <div class="editor-feedback" id="editor-feedback" role="status" hidden></div>
+              </div>
+              <footer class="workbench-footer">
+                <span class="term-engine" id="term-engine"><i></i><span>Bash</span></span>
+                <span class="term-mode" id="term-mode">Host shell</span>
+                <span id="file-status" hidden></span><span class="term-size" id="term-size"></span>
+              </footer>
+            </div>
+            <div class="workspace-tip" id="workspace-tip"></div>
+          </section>
+          <aside class="lab-panels" aria-label="Lab help">
+            <section class="panel guide" aria-labelledby="guide-heading">
+              <div class="panel-head"><span class="panel-icon guide-icon" id="guide-icon"></span><h2 id="guide-heading" tabindex="-1">Lab guide</h2><span id="guide-position"></span></div>
+              <p class="guide-intro">Follow the steps in order. Each step shows what to do, the exact command when needed, and why it matters.</p>
+              <ol id="guide-steps" class="guide-steps"></ol>
+              <div class="guide-foot"><p class="check-result" id="check-result" role="status" hidden></p><button class="button check-button" type="button" id="check-lab" disabled></button><button type="button" class="button reset-lab" id="reset-lab">Reset lab</button><button type="button" class="button next-exercise" id="next-exercise" hidden></button></div>
+            </section>
+            <section class="panel inspector" aria-labelledby="inspector-heading">
+              <div class="panel-head"><span class="panel-icon inspect-icon" id="inspect-icon"></span><h2 id="inspector-heading" tabindex="-1">Error inspector</h2><button class="icon-button clear-inspection" type="button" id="clear-inspection" aria-label="Clear inspection" title="Clear inspection" hidden></button></div>
+              <div class="inspection" id="inspection" aria-live="polite"></div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+  <dialog id="appearance" class="dialog" aria-labelledby="appearance-title">
+    <div class="dialog-top"><div><h2 id="appearance-title">Appearance</h2><p>Changes apply immediately and are saved in this browser.</p></div><button class="button icon-button dialog-close" type="button" aria-label="Close appearance"></button></div>
+    <div class="appearance-fields">
+      <label>Display mode<select id="appearance-mode"><option value="system">Follow system</option><option value="dark">Dark</option><option value="light">Light</option></select></label>
+      <label>Interface accent<select id="appearance-accent"><option value="violet">Violet</option><option value="teal">Teal</option><option value="blue">Blue</option><option value="rose">Rose</option></select></label>
+      <label>Terminal palette<select id="appearance-terminal"><option value="midnight">Midnight</option><option value="forest">Forest</option><option value="amber">Amber</option><option value="ocean">Ocean</option></select></label>
+      <pre class="palette-preview" aria-label="Terminal color preview"><b>$</b> printf 'Ready\n'&#10;Ready</pre>
+    </div><div class="dialog-bottom"><button class="button primary-light dialog-close" type="button">Done</button></div>
+  </dialog>
+  <dialog id="study" class="dialog library" aria-labelledby="study-title">
+    <div class="dialog-top"><div><h2 id="study-title"></h2><p id="study-description"></p></div><button type="button" class="button icon-button dialog-close" aria-label="Close study panel"></button></div>
+    <div id="bank-filters" class="study-filters"><input type="search" id="bank-search" aria-label="Search commands" placeholder="Search commands or topics"><select id="bank-kind" aria-label="Command type"><option value="">Commands and chains</option><option value="chain">Command chains</option><option value="single">Single commands</option></select><select id="bank-filter" aria-label="Command review status"><option value="">All commands</option><option value="practice">To memorize</option><option value="learned">Memorized</option></select></div>
+    <div id="study-content"></div>
+  </dialog>
+  <dialog id="library" class="dialog library" aria-labelledby="library-title">
+    <div class="dialog-top"><div><h2 id="library-title">Exercise library</h2><p>Choose a skill to practice in your terminal or editor.</p></div><button class="button icon-button dialog-close" aria-label="Close library" type="button"></button></div>
+    <div class="library-filters"><label>Search<input type="search" id="lib-search" placeholder="Search skills, topics, or services"></label><label>Track<select id="lib-track"></select></label><label>Difficulty<select id="lib-level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><label>Progress<select id="lib-status"><option value="">Any progress</option><option value="open">To practice</option><option value="done">Completed</option></select></label></div>
+    <div class="library-options"><label><input type="checkbox" id="lib-ready"> Ready on this machine</label><button type="button" class="button" id="lib-reset">Clear filters</button></div>
+    <p id="lib-count" role="status"></p><div id="lib-results"></div>
+    <div class="library-pages"><button class="button" id="lib-prev">Previous</button><span id="lib-page"></span><button class="button" id="lib-next">Next</button></div>
+  </dialog>
+  <dialog id="environment-dialog" class="dialog" aria-labelledby="environment-heading">
+    <div class="dialog-top"><div><h2 id="environment-heading">Lab environment</h2><p>Runtime connections for your local workspace.</p></div><button class="button icon-button dialog-close" type="button" aria-label="Close environment"></button></div>
+    <div id="environment-details" class="environment-details"></div>
+    <div class="dialog-bottom"><button class="button" type="button" id="refresh-environment">Refresh connections</button><button class="button primary-light dialog-close" type="button">Done</button></div>
+  </dialog>
+  <dialog id="file-dialog" class="dialog small-dialog" aria-labelledby="new-file-heading">
+    <div class="dialog-top"><div><h2 id="new-file-heading">Create a file</h2><p>Use a path relative to this lab’s workspace.</p></div><button class="button icon-button dialog-close" type="button" aria-label="Close file dialog"></button></div>
+    <form id="new-file-form">
+      <label for="new-file-name">File name</label>
+      <input id="new-file-name" name="name" placeholder="manifest.yaml" maxlength="180" required>
+      <p id="new-file-error" role="alert" hidden></p>
+      <div class="dialog-bottom"><button class="button dialog-close" type="button">Cancel</button><button class="button primary-light" type="submit" id="create-file">Create file</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

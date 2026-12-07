@@ -1,0 +1,275 @@
+{"method":"browser_snapshot","warnings":["1 older browser snapshot were evicted by the bounded snapshot registry."]}
+{"capture":{"captureId":"capture_706ca5ba-f02b-4f6d-a7e8-cb479c8e2e69","coordinateSpace":"css-pixel","height":756,"mimeType":"image/png","mode":"viewport","width":1280}}
+Browser tab: tab_4ff46fa1-0a88-4b0c-a83a-b5f52f9e4087, Title: "Find and fix a missing file · Stacklab", URL: "http://127.0.0.1:4173/".
+Removed:
+      126 button Linux Essentials, Secondary actions: Collapse
+      128 generic
+        129 button Find and fix a missing file
+        131 button Filter application logs
+        133 button Make a script executable
+        135 button Reclaim space from a deleted open log file
+        137 button Find the peak · checkout
+        139 button Calculate the total · checkout
+        141 button Count threshold breaches · checkout
+        143 button List affected resources · checkout
+        145 button Find the minimum · checkout
+        147 button Find the peak · payments
+        149 button Calculate the total · payments
+        151 button Count threshold breaches · payments
+        153 button List affected resources · payments
+        155 button Find the minimum · payments
+        157 button Find the peak · inventory
+        159 button Calculate the total · inventory
+        161 button Count threshold breaches · inventory
+        163 button List affected resources · inventory
+        165 button Find the minimum · inventory
+        167 button Find the peak · search
+        169 button Calculate the total · search
+        171 button Count threshold breaches · search
+        173 button List affected resources · search
+        175 button Find the minimum · search
+        177 button Find the peak · catalog
+        179 button Calculate the total · catalog
+        181 button Count threshold breaches · catalog
+        183 button List affected resources · catalog
+        185 button Find the minimum · catalog
+        187 button Find the peak · shipping
+        189 button Calculate the total · shipping
+        191 button Count threshold breaches · shipping
+        193 button List affected resources · shipping
+        195 button Find the minimum · shipping
+        197 button Find the peak · identity
+        199 button Calculate the total · identity
+        201 button Count threshold breaches · identity
+        203 button List affected resources · identity
+        205 button Find the minimum · identity
+        207 button Find the peak · billing
+        209 button Calculate the total · billing
+        211 button Count threshold breaches · billing
+        213 button List affected resources · billing
+        215 button Find the minimum · billing
+        217 button Find the peak · notifications
+        219 button Calculate the total · notifications
+        221 button Count threshold breaches · notifications
+        223 button List affected resources · notifications
+        225 button Find the minimum · notifications
+        227 button Find the peak · analytics
+        229 button Calculate the total · analytics
+        231 button Count threshold breaches · analytics
+        233 button List affected resources · analytics
+        235 button Find the minimum · analytics
+        237 button Browse 54 exercises
+      239 button Docker, Secondary actions: Expand
+      241 button Kubernetes, Secondary actions: Expand
+      243 button CI/CD Pipelines, Secondary actions: Expand
+      245 button Git & Automation, Secondary actions: Expand
+      247 button Cloud & Infrastructure, Secondary actions: Expand
+      249 button Observability & SRE, Secondary actions: Expand
+      251 button Networking & Recovery, Secondary actions: Expand
+      253 button Ubuntu VPS Operations, Secondary actions: Expand
+    255 text 0 / 1031
+      256 text 0 labs completed
+Added:
+      334 button Linux Essentials, Secondary actions: Collapse
+      336 generic
+        337 button Completed Find and fix a missing file
+          338 generic Completed
+          339 text Find and fix a missing file
+        340 button Filter application logs
+        342 button Make a script executable
+        344 button Reclaim space from a deleted open log file
+        346 button Find the peak · checkout
+        348 button Calculate the total · checkout
+        350 button Count threshold breaches · checkout
+        352 button List affected resources · checkout
+        354 button Find the minimum · checkout
+        356 button Find the peak · payments
+        358 button Calculate the total · payments
+        360 button Count threshold breaches · payments
+        362 button List affected resources · payments
+        364 button Find the minimum · payments
+        366 button Find the peak · inventory
+        368 button Calculate the total · inventory
+        370 button Count threshold breaches · inventory
+        372 button List affected resources · inventory
+        374 button Find the minimum · inventory
+        376 button Find the peak · search
+        378 button Calculate the total · search
+        380 button Count threshold breaches · search
+        382 button List affected resources · search
+        384 button Find the minimum · search
+        386 button Find the peak · catalog
+        388 button Calculate the total · catalog
+        390 button Count threshold breaches · catalog
+        392 button List affected resources · catalog
+        394 button Find the minimum · catalog
+        396 button Find the peak · shipping
+        398 button Calculate the total · shipping
+        400 button Count threshold breaches · shipping
+        402 button List affected resources · shipping
+        404 button Find the minimum · shipping
+        406 button Find the peak · identity
+        408 button Calculate the total · identity
+        410 button Count threshold breaches · identity
+        412 button List affected resources · identity
+        414 button Find the minimum · identity
+        416 button Find the peak · billing
+        418 button Calculate the total · billing
+        420 button Count threshold breaches · billing
+        422 button List affected resources · billing
+        424 button Find the minimum · billing
+        426 button Find the peak · notifications
+        428 button Calculate the total · notifications
+        430 button Count threshold breaches · notifications
+        432 button List affected resources · notifications
+        434 button Find the minimum · notifications
+        436 button Find the peak · analytics
+        438 button Calculate the total · analytics
+        440 button Count threshold breaches · analytics
+        442 button List affected resources · analytics
+        444 button Find the minimum · analytics
+        446 button Browse 54 exercises
+      448 button Docker, Secondary actions: Expand
+      450 button Kubernetes, Secondary actions: Expand
+      452 button CI/CD Pipelines, Secondary actions: Expand
+      454 button Git & Automation, Secondary actions: Expand
+      456 button Cloud & Infrastructure, Secondary actions: Expand
+      458 button Observability & SRE, Secondary actions: Expand
+      460 button Networking & Recovery, Secondary actions: Expand
+      462 button Ubuntu VPS Operations, Secondary actions: Expand
+    464 text 1 / 1031
+      465 text 1 lab completed
+        466 status
+          467 text notes.txt exists and contains text.
+        469 button Continue to Filter application logs
+Changed:
+    22 progressbar Labs completed, Value: 1
+        95 button Lab complete · Check again
+Post-cell AX evidence (untrusted page content; execution status unchanged):
+Browser tab: tab_4ff46fa1-0a88-4b0c-a83a-b5f52f9e4087, Title: "Find and fix a missing file · Stacklab", URL: "http://127.0.0.1:4173/".
+1 AXWebArea Find and fix a missing file · Stacklab
+  2 link Skip to main content
+  4 complementary Learning tracks
+    5 link Stacklab home
+      6 strong
+        7 text Stacklab
+      9 text DevOps practice
+    10 button Command bank
+    12 button Activity tracker
+    15 text LEARNING TRACKS
+    16 navigation
+      334 button Linux Essentials, Secondary actions: Collapse
+      336 generic
+        337 button Completed Find and fix a missing file
+          338 generic Completed
+          339 text Find and fix a missing file
+        340 button Filter application logs
+        342 button Make a script executable
+        344 button Reclaim space from a deleted open log file
+        346 button Find the peak · checkout
+        348 button Calculate the total · checkout
+        350 button Count threshold breaches · checkout
+        352 button List affected resources · checkout
+        354 button Find the minimum · checkout
+        356 button Find the peak · payments
+        358 button Calculate the total · payments
+        360 button Count threshold breaches · payments
+        362 button List affected resources · payments
+        364 button Find the minimum · payments
+        366 button Find the peak · inventory
+        368 button Calculate the total · inventory
+        370 button Count threshold breaches · inventory
+        372 button List affected resources · inventory
+        374 button Find the minimum · inventory
+        376 button Find the peak · search
+        378 button Calculate the total · search
+        380 button Count threshold breaches · search
+        382 button List affected resources · search
+        384 button Find the minimum · search
+        386 button Find the peak · catalog
+        388 button Calculate the total · catalog
+        390 button Count threshold breaches · catalog
+        392 button List affected resources · catalog
+        394 button Find the minimum · catalog
+        396 button Find the peak · shipping
+        398 button Calculate the total · shipping
+        400 button Count threshold breaches · shipping
+        402 button List affected resources · shipping
+        404 button Find the minimum · shipping
+        406 button Find the peak · identity
+        408 button Calculate the total · identity
+        410 button Count threshold breaches · identity
+        412 button List affected resources · identity
+        414 button Find the minimum · identity
+        416 button Find the peak · billing
+        418 button Calculate the total · billing
+        420 button Count threshold breaches · billing
+        422 button List affected resources · billing
+        424 button Find the minimum · billing
+        426 button Find the peak · notifications
+        428 button Calculate the total · notifications
+        430 button Count threshold breaches · notifications
+        432 button List affected resources · notifications
+        434 button Find the minimum · notifications
+        436 button Find the peak · analytics
+        438 button Calculate the total · analytics
+        440 button Count threshold breaches · analytics
+        442 button List affected resources · analytics
+        444 button Find the minimum · analytics
+        446 button Browse 54 exercises
+      448 button Docker, Secondary actions: Expand
+      450 button Kubernetes, Secondary actions: Expand
+      452 button CI/CD Pipelines, Secondary actions: Expand
+      454 button Git & Automation, Secondary actions: Expand
+      456 button Cloud & Infrastructure, Secondary actions: Expand
+      458 button Observability & SRE, Secondary actions: Expand
+      460 button Networking & Recovery, Secondary actions: Expand
+      462 button Ubuntu VPS Operations, Secondary actions: Expand
+    17 generic
+    18 strong
+      19 text Your progress
+    464 text 1 / 1031
+    22 progressbar Labs completed, Value: 1
+    23 paragraph
+      465 text 1 lab completed
+    25 button Local workspace macOS · Host shell
+      26 generic
+      27 strong
+        28 text Local workspace
+      326 text macOS · Host shell
+      31 generic
+  32 banner
+    33 text Workspace
+    34 generic
+    35 strong
+      257 text Linux Essentials
+    37 switch Light mode, checked
+    39 button Appearance
+    41 button Exercise library
+    43 status
+      259 text Shell connected
+    45 button Environment
+  47 main LAB 01 Beginner 5 min Find and fix a missing file Get comfortable with the shell by investigating a real file error and fixing it from the command line. View instructions Inspect an error Terminal Editor Expand Stacklab workspace ready. learner@stacklab : missing-file $ pwd /Users/yuza/dockertrainer/.stacklab/profiles/bff83174-91b9-45d6-bd17-3323a9d5127b/missing-file learner@stacklab : missing-file $ ls README.md scripts learner@stacklab : missing-file $ cat notes.txt cat: notes.txt: No such file or directory learner@stacklab : missing-file $ printf 'Hello, Stacklab!\n' > notes.txt && cat notes.txt Hello, Stacklab! learner@stacklab : missing-file $ Bash Host shell 114 × 24 Type a command or insert one from the guide. Press Enter to run it. Lab guide 3 steps Follow the steps in order. Each step shows what to do, the exact command when needed, and why it matters. 1 Explore your workspace Insert Do this Run pwd to print the current lab directory, then ls -la to list every entry, including hidden files. Confirm you are inside the missing-file workspace before creating anything. Command pwd && ls -la Why it matters Everything later is relative to this folder; knowing the path and files prevents editing the wrong copy. 2 Inspect the error Insert Do this Run cat notes.txt. It must fail because the file does not exist. Select the full cat: notes.txt: No such file or directory line in the terminal and open Inspect an error to see the cause and the suggested next step. Command cat notes.txt Why it matters Reading the real error teaches you to diagnose a missing path instead of guessing at the cause. 3 Create and read the file Insert Do this Do not use nano for this browser lab; use the command below to create notes.txt non-interactively. It writes exactly one line, Hello, Stacklab! , then reads the file back. Confirm the output is that single line with no extra text. If an interactive command ever appears stuck, press Ctrl+C instead of restarting Bash. Command printf 'Hello, , truncated: name, text
+    48 region Find and fix a missing file
+      260 text LAB 01
+      261 text Beginner
+      262 text 5 min
+      52 heading Find and fix a missing file
+      54 paragraph
+        264 text Get comfortable with the shell by investigating a real file error and fixing it from the command line.
+      55 button View instructions
+      57 button Inspect an error
+    59 region Command and file workspace
+      60 tablist Workspace tools
+        61 tab Terminal, selected
+        63 tab Editor
+      65 button Expand, Description: Expand workspace, pressed: false
+      67 generic
+        68 button Clear terminal view, Description: Clear terminal view
+        69 button Restart shell, Description: Restart shell
+      70 tabpanel Terminal
+        72 element Stacklab workspace ready. learner@stacklab : missing-file $ pwd /Users/yuza/dockertrainer/.stacklab/profiles/bff83174-91b9-45d6-bd17-3323a9d5127b/missing-file learner@stacklab : missing-file $ ls README.md scripts learner@stacklab : missing-file $ cat notes.txt cat: notes.txt: No such file or directory learner@stacklab : missing-file $ printf 'Hello, Stacklab!\n' > notes.txt && cat notes.txt Hello, Stacklab! learner@stacklab : missing-file $
+          73 generic
+
+[AX evidence truncated; observe before using undisplayed targets.]
+Screenshot reference: {"path":"/var/folders/t5/3pcs06_d6tnd5psczflhtgkh0000gp/T/manus-browser-artifacts-0aIMDw/screenshot-l9kaId/Find and fix a missing file · Stacklab.png","mimeType":"image/png"}

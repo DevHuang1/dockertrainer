@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: stacklab
+      POSTGRES_USER: stacklab
+      POSTGRES_PASSWORD: stacklab
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - stacklab-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stacklab -d stacklab"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  stacklab-postgres:

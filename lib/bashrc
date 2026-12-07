@@ -1,0 +1,19 @@
+# Stacklab intentionally uses an independent prompt and history.
+export PS1='\[\e[38;5;111m\]learner@stacklab\[\e[0m\]:\[\e[38;5;147m\]\W\[\e[0m\] \$ '
+export HISTFILE=.stacklab_history
+export HISTCONTROL=ignoredups
+export CLICOLOR=1
+shopt -s histappend
+printf '\033[38;5;110mStacklab workspace ready.\033[0m\n\n'
+if [[ "$STACKLAB_DEMO" == 1 ]]; then
+  printf '\033[38;5;111mlearner@stacklab\033[0m:\033[38;5;147m%s\033[0m $ pwd\n' "${PWD##*/}"
+  pwd
+  printf '\n\033[38;5;111mlearner@stacklab\033[0m:\033[38;5;147m%s\033[0m $ ls\n' "${PWD##*/}"
+  ls
+  printf '\n\033[38;5;111mlearner@stacklab\033[0m:\033[38;5;147m%s\033[0m $ cat notes.txt\n' "${PWD##*/}"
+  if [[ ! -f notes.txt ]]; then
+    printf '\033[38;5;210m'
+  fi
+  cat notes.txt
+  printf '\033[0m\n'
+fi

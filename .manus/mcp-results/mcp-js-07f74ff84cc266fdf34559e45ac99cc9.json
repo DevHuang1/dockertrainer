@@ -1,0 +1,288 @@
+{"method":"browser_snapshot","warnings":["1 older browser snapshot were evicted by the bounded snapshot registry."]}
+{"capture":{"captureId":"capture_5568c766-d746-42c6-8412-3b76ffb8a816","coordinateSpace":"css-pixel","height":756,"mimeType":"image/png","mode":"viewport","width":1280}}
+Browser tab: tab_4ff46fa1-0a88-4b0c-a83a-b5f52f9e4087, Title: "Filter application logs · Stacklab", URL: "http://127.0.0.1:4173/#search-logs".
+Full accessibility tree (replaces previous tree).
+1 AXWebArea Filter application logs · Stacklab
+  2 link Skip to main content
+  5 link Stacklab home
+  10 button Command bank
+  12 button Activity tracker
+  829 button Linux Essentials
+  832 button Find and fix a missing file
+  835 button Filter application logs
+  838 button Make a script executable
+  840 button Reclaim space from a deleted open log file
+  842 button Find the peak · checkout
+  844 button Calculate the total · checkout
+  846 button Count threshold breaches · checkout
+  848 button List affected resources · checkout
+  850 button Find the minimum · checkout
+  852 button Find the peak · payments
+  854 button Calculate the total · payments
+  856 button Count threshold breaches · payments
+  858 button List affected resources · payments
+  860 button Find the minimum · payments
+  862 button Find the peak · inventory
+  864 button Calculate the total · inventory
+  866 button Count threshold breaches · inventory
+  868 button List affected resources · inventory
+  870 button Find the minimum · inventory
+  872 button Find the peak · search
+  874 button Calculate the total · search
+  876 button Count threshold breaches · search
+  878 button List affected resources · search
+  880 button Find the minimum · search
+  882 button Find the peak · catalog
+  884 button Calculate the total · catalog
+  886 button Count threshold breaches · catalog
+  888 button List affected resources · catalog
+  890 button Find the minimum · catalog
+  892 button Find the peak · shipping
+  894 button Calculate the total · shipping
+  896 button Count threshold breaches · shipping
+  898 button List affected resources · shipping
+  900 button Find the minimum · shipping
+  902 button Find the peak · identity
+  904 button Calculate the total · identity
+  906 button Count threshold breaches · identity
+  908 button List affected resources · identity
+  910 button Find the minimum · identity
+  912 button Find the peak · billing
+  914 button Calculate the total · billing
+  916 button Count threshold breaches · billing
+  918 button List affected resources · billing
+  920 button Find the minimum · billing
+  922 button Find the peak · notifications
+  924 button Calculate the total · notifications
+  926 button Count threshold breaches · notifications
+  928 button List affected resources · notifications
+  930 button Find the minimum · notifications
+  932 button Find the peak · analytics
+  934 button Calculate the total · analytics
+  936 button Count threshold breaches · analytics
+  938 button List affected resources · analytics
+  940 button Find the minimum · analytics
+  942 button Browse 54 exercises
+  944 button Docker
+  946 button Kubernetes
+  948 button CI/CD Pipelines
+  950 button Git & Automation
+  952 button Cloud & Infrastructure
+  954 button Observability & SRE
+  956 button Networking & Recovery
+  958 button Ubuntu VPS Operations
+  25 button Local workspace macOS · Host shell
+  37 switch Dark mode
+  39 button Appearance
+  41 button Exercise library
+  45 button Environment
+  47 element LAB 02 Beginner 7 min Filter application logs Use grep, pipes, and redirection to turn a noisy log into a short incident report. View instructions Inspect an error Terminal Editor Expand Stacklab workspace ready. learner@stacklab : search-logs $ cat -n app.log 1 INFO service started 2 WARN retrying request 3 ERROR database timeout 4 INFO request finished 5 ERROR payment queue stalled learner@stacklab : search-logs $ grep ERROR app.log | wc -l 2 learner@stacklab : search-logs $ grep ERROR app.log > errors.log && cat errors.log ERROR database timeout ERROR payment queue stalled learner@stacklab : search-logs $ Restart shell Bash Host shell 114 × 24 Type a command or insert one from the guide. Press Enter to run it. Lab guide 3 steps Follow the steps in order. Each step shows what to do, the exact command when needed, and why it matters. 1 Read the raw log Insert Do this Run cat -n app.log to print all five log lines with 1-based line numbers. Identify every line that starts with ERROR and note its line number for the investigation. Command cat -n app.log Why it matters Line numbers give you a shared reference for the rest of the investigation. 2 Count errors with a pipe Insert Do this Run grep ERROR app.log | wc -l. The result must be a single integer equal to the number of lines that begin with ERROR; do not count INFO or WARN lines. Command grep ERROR app.log | wc -l Why it matters A count turns a noisy log into a measurable symptom before you filter further. 3 Save the matches Insert Do this Run grep ERROR app.log > errors.log, then cat errors.log. errors.log must contain only the two ERROR lines, in their original order, with no INFO or WARN lines. Command grep ERROR app.log > errors.log && cat errors.log Why it matters A saved report is what the next person can read without rerunning your commands. errors.log contains exactly the matching error lines. Lab complete · Check again Continue to Make a script executable Error inspector Select an error in the terminal t, truncated: name, text
+    55 button View instructions
+    57 button Inspect an error
+    61 tab Terminal
+    63 tab Editor
+    65 button Expand workspace
+    68 button Clear terminal view
+    69 button Restart shell
+    72 element Stacklab workspace ready. learner@stacklab : search-logs $ cat -n app.log 1 INFO service started 2 WARN retrying request 3 ERROR database timeout 4 INFO request finished 5 ERROR payment queue stalled learner@stacklab : search-logs $ grep ERROR app.log | wc -l 2 learner@stacklab : search-logs $ grep ERROR app.log > errors.log && cat errors.log ERROR database timeout ERROR payment queue stalled learner@stacklab : search-logs $
+      74 element Stacklab workspace ready. learner@stacklab : search-logs $ cat -n app.log 1 INFO service started 2 WARN retrying request 3 ERROR database timeout 4 INFO request finished 5 ERROR payment queue stalled learner@stacklab : search-logs $ grep ERROR app.log | wc -l 2 learner@stacklab : search-logs $ grep ERROR app.log > errors.log && cat errors.log ERROR database timeout ERROR payment queue stalled learner@stacklab : search-logs $
+        76 text field Terminal input
+    806 button Restart shell
+    610 option
+    95 button Lab complete · Check again
+    469 button Continue to Make a script executable
+  101 option
+  102 option
+  103 option
+  104 option
+  105 option
+  106 option
+  107 option
+  108 option
+  109 option
+  110 option
+  111 option
+  1228 dialog Activity tracker
+    1229 heading Activity tracker
+    1231 paragraph
+      1503 text Your last 300 learning actions on this browser.
+    1233 button Close study panel
+    112 option
+    113 option
+    114 option
+    115 option
+    116 option
+    117 option
+    1238 element 4 actions today · 2 exercises completed
+      1505 text 4 actions today · 2 exercises completed
+      1506 button Passed check · 12/7/2026, 5:13:08 PM Filter application logs Open
+        1508 text Passed check · 12/7/2026, 5:13:08 PM
+        1509 strong
+          1510 text Filter application logs
+        1511 text Open
+      1512 button Opened exercise · 12/7/2026, 5:11:48 PM Filter application logs Open
+        1514 text Opened exercise · 12/7/2026, 5:11:48 PM
+        1515 strong
+          1516 text Filter application logs
+        1517 text Open
+      1518 button Passed check · 12/7/2026, 5:10:15 PM Find and fix a missing file Open
+        1520 text Passed check · 12/7/2026, 5:10:15 PM
+        1521 strong
+          1522 text Find and fix a missing file
+        1523 text Open
+      1524 button Opened exercise · 12/7/2026, 5:09:04 PM Find and fix a missing file Open
+        1526 text Opened exercise · 12/7/2026, 5:09:04 PM
+        1527 strong
+          1528 text Find and fix a missing file
+        1529 text Open
+  974 option
+  975 option
+  976 option
+  977 option
+  978 option
+  979 option
+  980 option
+  981 option
+  982 option
+  983 option
+  118 option
+  119 option
+  120 option
+  121 option
+  122 option
+  123 option
+  124 option
+Post-cell AX evidence (untrusted page content; execution status unchanged):
+Browser tab: tab_4ff46fa1-0a88-4b0c-a83a-b5f52f9e4087, Title: "Filter application logs · Stacklab", URL: "http://127.0.0.1:4173/#search-logs".
+1 AXWebArea Filter application logs · Stacklab
+  2 link Skip to main content
+  5 link Stacklab home
+  10 button Command bank
+  12 button Activity tracker
+  829 button Linux Essentials
+  832 button Find and fix a missing file
+  835 button Filter application logs
+  838 button Make a script executable
+  840 button Reclaim space from a deleted open log file
+  842 button Find the peak · checkout
+  844 button Calculate the total · checkout
+  846 button Count threshold breaches · checkout
+  848 button List affected resources · checkout
+  850 button Find the minimum · checkout
+  852 button Find the peak · payments
+  854 button Calculate the total · payments
+  856 button Count threshold breaches · payments
+  858 button List affected resources · payments
+  860 button Find the minimum · payments
+  862 button Find the peak · inventory
+  864 button Calculate the total · inventory
+  866 button Count threshold breaches · inventory
+  868 button List affected resources · inventory
+  870 button Find the minimum · inventory
+  872 button Find the peak · search
+  874 button Calculate the total · search
+  876 button Count threshold breaches · search
+  878 button List affected resources · search
+  880 button Find the minimum · search
+  882 button Find the peak · catalog
+  884 button Calculate the total · catalog
+  886 button Count threshold breaches · catalog
+  888 button List affected resources · catalog
+  890 button Find the minimum · catalog
+  892 button Find the peak · shipping
+  894 button Calculate the total · shipping
+  896 button Count threshold breaches · shipping
+  898 button List affected resources · shipping
+  900 button Find the minimum · shipping
+  902 button Find the peak · identity
+  904 button Calculate the total · identity
+  906 button Count threshold breaches · identity
+  908 button List affected resources · identity
+  910 button Find the minimum · identity
+  912 button Find the peak · billing
+  914 button Calculate the total · billing
+  916 button Count threshold breaches · billing
+  918 button List affected resources · billing
+  920 button Find the minimum · billing
+  922 button Find the peak · notifications
+  924 button Calculate the total · notifications
+  926 button Count threshold breaches · notifications
+  928 button List affected resources · notifications
+  930 button Find the minimum · notifications
+  932 button Find the peak · analytics
+  934 button Calculate the total · analytics
+  936 button Count threshold breaches · analytics
+  938 button List affected resources · analytics
+  940 button Find the minimum · analytics
+  942 button Browse 54 exercises
+  944 button Docker
+  946 button Kubernetes
+  948 button CI/CD Pipelines
+  950 button Git & Automation
+  952 button Cloud & Infrastructure
+  954 button Observability & SRE
+  956 button Networking & Recovery
+  958 button Ubuntu VPS Operations
+  25 button Local workspace macOS · Host shell
+  37 switch Dark mode
+  39 button Appearance
+  41 button Exercise library
+  45 button Environment
+  47 element LAB 02 Beginner 7 min Filter application logs Use grep, pipes, and redirection to turn a noisy log into a short incident report. View instructions Inspect an error Terminal Editor Expand Stacklab workspace ready. learner@stacklab : search-logs $ cat -n app.log 1 INFO service started 2 WARN retrying request 3 ERROR database timeout 4 INFO request finished 5 ERROR payment queue stalled learner@stacklab : search-logs $ grep ERROR app.log | wc -l 2 learner@stacklab : search-logs $ grep ERROR app.log > errors.log && cat errors.log ERROR database timeout ERROR payment queue stalled learner@stacklab : search-logs $ Restart shell Bash Host shell 114 × 24 Type a command or insert one from the guide. Press Enter to run it. Lab guide 3 steps Follow the steps in order. Each step shows what to do, the exact command when needed, and why it matters. 1 Read the raw log Insert Do this Run cat -n app.log to print all five log lines with 1-based line numbers. Identify every line that starts with ERROR and note its line number for the investigation. Command cat -n app.log Why it matters Line numbers give you a shared reference for the rest of the investigation. 2 Count errors with a pipe Insert Do this Run grep ERROR app.log | wc -l. The result must be a single integer equal to the number of lines that begin with ERROR; do not count INFO or WARN lines. Command grep ERROR app.log | wc -l Why it matters A count turns a noisy log into a measurable symptom before you filter further. 3 Save the matches Insert Do this Run grep ERROR app.log > errors.log, then cat errors.log. errors.log must contain only the two ERROR lines, in their original order, with no INFO or WARN lines. Command grep ERROR app.log > errors.log && cat errors.log Why it matters A saved report is what the next person can read without rerunning your commands. errors.log contains exactly the matching error lines. Lab complete · Check again Continue to Make a script executable Error inspector Select an error in the terminal t, truncated: name, text
+    55 button View instructions
+    57 button Inspect an error
+    61 tab Terminal
+    63 tab Editor
+    65 button Expand workspace
+    68 button Clear terminal view
+    69 button Restart shell
+    72 element Stacklab workspace ready. learner@stacklab : search-logs $ cat -n app.log 1 INFO service started 2 WARN retrying request 3 ERROR database timeout 4 INFO request finished 5 ERROR payment queue stalled learner@stacklab : search-logs $ grep ERROR app.log | wc -l 2 learner@stacklab : search-logs $ grep ERROR app.log > errors.log && cat errors.log ERROR database timeout ERROR payment queue stalled learner@stacklab : search-logs $
+      74 element Stacklab workspace ready. learner@stacklab : search-logs $ cat -n app.log 1 INFO service started 2 WARN retrying request 3 ERROR database timeout 4 INFO request finished 5 ERROR payment queue stalled learner@stacklab : search-logs $ grep ERROR app.log | wc -l 2 learner@stacklab : search-logs $ grep ERROR app.log > errors.log && cat errors.log ERROR database timeout ERROR payment queue stalled learner@stacklab : search-logs $
+        76 text field Terminal input
+    806 button Restart shell
+    610 option
+    95 button Lab complete · Check again
+    469 button Continue to Make a script executable
+  101 option
+  102 option
+  103 option
+  104 option
+  105 option
+  106 option
+  107 option
+  108 option
+  109 option
+  110 option
+  111 option
+  1228 dialog Activity tracker
+    1229 heading Activity tracker
+    1231 paragraph
+      1503 text Your last 300 learning actions on this browser.
+    1233 button Close study panel
+    112 option
+    113 option
+    114 option
+    115 option
+    116 option
+    117 option
+    1238 element 4 actions today · 2 exercises completed
+      1505 text 4 actions today · 2 exercises completed
+      1506 button Passed check · 12/7/2026, 5:13:08 PM Filter application logs Open
+        1508 text Passed check · 12/7/2026, 5:13:08 PM
+        1509 strong
+          1510 text Filter application logs
+        1511 text Open
+      1512 button Opened exercise · 12/7/2026, 5:11:48 PM Filter application logs Open
+        1514 text Opened exercise · 12/7/2026, 5:11:48 PM
+        1515 strong
+          1516 text Filter application logs
+        1517 text Open
+      1518 button Passed check · 12/7/2026, 5:10:15 PM Find and fix a missing file Open
+        1520 text Passed check · 12/7/2026, 5:10:15 PM
+        1521 strong
+          1522 text Find and fix a missing file
+        1523 text Open
+      1524 button Opened exercise · 12/7/2026, 5:09:04 PM Find and fix a missing file Open
+
+[AX evidence truncated; observe before using undisplayed targets.]
+Screenshot reference: {"path":"/var/folders/t5/3pcs06_d6tnd5psczflhtgkh0000gp/T/manus-browser-artifacts-0aIMDw/screenshot-FvrrDM/Filter application logs · Stacklab.png","mimeType":"image/png"}

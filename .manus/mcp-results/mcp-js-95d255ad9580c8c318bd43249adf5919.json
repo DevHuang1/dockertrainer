@@ -1,0 +1,217 @@
+{"method":"browser_snapshot","warnings":["1 older browser snapshot were evicted by the bounded snapshot registry."]}
+{"capture":{"captureId":"capture_285e2c19-6866-48fe-8614-2294f6d53d9e","coordinateSpace":"css-pixel","height":756,"mimeType":"image/png","mode":"viewport","width":1280}}
+Browser tab: tab_4ff46fa1-0a88-4b0c-a83a-b5f52f9e4087, Title: "Filter application logs · Stacklab", URL: "http://127.0.0.1:4173/#search-logs".
+Removed:
+      809 button Linux Essentials, Secondary actions: Expand
+      811 button Docker, Secondary actions: Expand
+      813 button Kubernetes, Secondary actions: Expand
+      815 button CI/CD Pipelines, Secondary actions: Expand
+      817 button Git & Automation, Secondary actions: Expand
+      819 button Cloud & Infrastructure, Secondary actions: Expand
+      821 button Observability & SRE, Secondary actions: Expand
+      823 button Networking & Recovery, Secondary actions: Expand
+      825 button Ubuntu VPS Operations, Secondary actions: Expand
+    827 text 2 / 1031
+      828 text 2 labs completed
+Added:
+      829 button Linux Essentials, Secondary actions: Collapse
+      831 generic
+        832 button Completed Find and fix a missing file
+          833 generic Completed
+          834 text Find and fix a missing file
+        835 button Completed Filter application logs
+          836 generic Completed
+          837 text Filter application logs
+        838 button Make a script executable
+        840 button Reclaim space from a deleted open log file
+        842 button Find the peak · checkout
+        844 button Calculate the total · checkout
+        846 button Count threshold breaches · checkout
+        848 button List affected resources · checkout
+        850 button Find the minimum · checkout
+        852 button Find the peak · payments
+        854 button Calculate the total · payments
+        856 button Count threshold breaches · payments
+        858 button List affected resources · payments
+        860 button Find the minimum · payments
+        862 button Find the peak · inventory
+        864 button Calculate the total · inventory
+        866 button Count threshold breaches · inventory
+        868 button List affected resources · inventory
+        870 button Find the minimum · inventory
+        872 button Find the peak · search
+        874 button Calculate the total · search
+        876 button Count threshold breaches · search
+        878 button List affected resources · search
+        880 button Find the minimum · search
+        882 button Find the peak · catalog
+        884 button Calculate the total · catalog
+        886 button Count threshold breaches · catalog
+        888 button List affected resources · catalog
+        890 button Find the minimum · catalog
+        892 button Find the peak · shipping
+        894 button Calculate the total · shipping
+        896 button Count threshold breaches · shipping
+        898 button List affected resources · shipping
+        900 button Find the minimum · shipping
+        902 button Find the peak · identity
+        904 button Calculate the total · identity
+        906 button Count threshold breaches · identity
+        908 button List affected resources · identity
+        910 button Find the minimum · identity
+        912 button Find the peak · billing
+        914 button Calculate the total · billing
+        916 button Count threshold breaches · billing
+        918 button List affected resources · billing
+        920 button Find the minimum · billing
+        922 button Find the peak · notifications
+        924 button Calculate the total · notifications
+        926 button Count threshold breaches · notifications
+        928 button List affected resources · notifications
+        930 button Find the minimum · notifications
+        932 button Find the peak · analytics
+        934 button Calculate the total · analytics
+        936 button Count threshold breaches · analytics
+        938 button List affected resources · analytics
+        940 button Find the minimum · analytics
+        942 button Browse 54 exercises
+      944 button Docker, Secondary actions: Expand
+      946 button Kubernetes, Secondary actions: Expand
+      948 button CI/CD Pipelines, Secondary actions: Expand
+      950 button Git & Automation, Secondary actions: Expand
+      952 button Cloud & Infrastructure, Secondary actions: Expand
+      954 button Observability & SRE, Secondary actions: Expand
+      956 button Networking & Recovery, Secondary actions: Expand
+      958 button Ubuntu VPS Operations, Secondary actions: Expand
+    960 text 2 / 1031
+      961 text 2 labs completed
+Post-cell AX evidence (untrusted page content; execution status unchanged):
+Browser tab: tab_4ff46fa1-0a88-4b0c-a83a-b5f52f9e4087, Title: "Filter application logs · Stacklab", URL: "http://127.0.0.1:4173/#search-logs".
+1 AXWebArea Filter application logs · Stacklab
+  2 link Skip to main content
+  4 complementary Learning tracks
+    5 link Stacklab home
+      6 strong
+        7 text Stacklab
+      9 text DevOps practice
+    10 button Command bank
+    12 button Activity tracker
+    15 text LEARNING TRACKS
+    16 navigation
+      829 button Linux Essentials, Secondary actions: Collapse
+      831 generic
+        832 button Completed Find and fix a missing file
+          833 generic Completed
+          834 text Find and fix a missing file
+        835 button Completed Filter application logs
+          836 generic Completed
+          837 text Filter application logs
+        838 button Make a script executable
+        840 button Reclaim space from a deleted open log file
+        842 button Find the peak · checkout
+        844 button Calculate the total · checkout
+        846 button Count threshold breaches · checkout
+        848 button List affected resources · checkout
+        850 button Find the minimum · checkout
+        852 button Find the peak · payments
+        854 button Calculate the total · payments
+        856 button Count threshold breaches · payments
+        858 button List affected resources · payments
+        860 button Find the minimum · payments
+        862 button Find the peak · inventory
+        864 button Calculate the total · inventory
+        866 button Count threshold breaches · inventory
+        868 button List affected resources · inventory
+        870 button Find the minimum · inventory
+        872 button Find the peak · search
+        874 button Calculate the total · search
+        876 button Count threshold breaches · search
+        878 button List affected resources · search
+        880 button Find the minimum · search
+        882 button Find the peak · catalog
+        884 button Calculate the total · catalog
+        886 button Count threshold breaches · catalog
+        888 button List affected resources · catalog
+        890 button Find the minimum · catalog
+        892 button Find the peak · shipping
+        894 button Calculate the total · shipping
+        896 button Count threshold breaches · shipping
+        898 button List affected resources · shipping
+        900 button Find the minimum · shipping
+        902 button Find the peak · identity
+        904 button Calculate the total · identity
+        906 button Count threshold breaches · identity
+        908 button List affected resources · identity
+        910 button Find the minimum · identity
+        912 button Find the peak · billing
+        914 button Calculate the total · billing
+        916 button Count threshold breaches · billing
+        918 button List affected resources · billing
+        920 button Find the minimum · billing
+        922 button Find the peak · notifications
+        924 button Calculate the total · notifications
+        926 button Count threshold breaches · notifications
+        928 button List affected resources · notifications
+        930 button Find the minimum · notifications
+        932 button Find the peak · analytics
+        934 button Calculate the total · analytics
+        936 button Count threshold breaches · analytics
+        938 button List affected resources · analytics
+        940 button Find the minimum · analytics
+        942 button Browse 54 exercises
+      944 button Docker, Secondary actions: Expand
+      946 button Kubernetes, Secondary actions: Expand
+      948 button CI/CD Pipelines, Secondary actions: Expand
+      950 button Git & Automation, Secondary actions: Expand
+      952 button Cloud & Infrastructure, Secondary actions: Expand
+      954 button Observability & SRE, Secondary actions: Expand
+      956 button Networking & Recovery, Secondary actions: Expand
+      958 button Ubuntu VPS Operations, Secondary actions: Expand
+    17 generic
+    18 strong
+      19 text Your progress
+    960 text 2 / 1031
+    22 progressbar Labs completed, Value: 2
+    23 paragraph
+      961 text 2 labs completed
+    25 button Local workspace macOS · Host shell
+      26 generic
+      27 strong
+        28 text Local workspace
+      326 text macOS · Host shell
+      31 generic
+  32 banner
+    33 text Workspace
+    34 generic
+    35 strong
+      603 text Linux Essentials
+    37 switch Dark mode, unchecked
+    39 button Appearance
+    41 button Exercise library
+    43 status
+      805 text Shell disconnected
+    45 button Environment
+  47 main LAB 02 Beginner 7 min Filter application logs Use grep, pipes, and redirection to turn a noisy log into a short incident report. View instructions Inspect an error Terminal Editor Expand Stacklab workspace ready. learner@stacklab : search-logs $ cat -n app.log 1 INFO service started 2 WARN retrying request 3 ERROR database timeout 4 INFO request finished 5 ERROR payment queue stalled learner@stacklab : search-logs $ grep ERROR app.log | wc -l 2 learner@stacklab : search-logs $ grep ERROR app.log > errors.log && cat errors.log ERROR database timeout ERROR payment queue stalled learner@stacklab : search-logs $ Restart shell Bash Host shell 114 × 24 Type a command or insert one from the guide. Press Enter to run it. Lab guide 3 steps Follow the steps in order. Each step shows what to do, the exact command when needed, and why it matters. 1 Read the raw log Insert Do this Run cat -n app.log to print all five log lines with 1-based line numbers. Identify every line that starts with ERROR and note its line number for the investigation. Command cat -n app.log Why it matters Line numbers give you a shared reference for the rest of the investigation. 2 Count errors with a pipe Insert Do this Run grep ERROR app.log | wc -l. The result must be a single integer equal to the number of lines that begin with ERROR; do not count INFO or WARN lines. Command grep ERROR app.log | wc -l Why it matters A count turns a noisy log into a measurable symptom before you filter further. 3 Save the matches Insert Do this Run grep ERROR app.log > errors.log, then cat errors.log. errors.log must contain only the two ERROR lines, in their original order, with no INFO or WARN lines. Command grep ERROR app.log > errors.log && cat errors.log Why it matters A saved report is what the next person can read without rerunning your commands. errors.log contains exactly the matching error lines. Lab complete · Check again Continue to Make a script executable Error inspector Select an error in the terminal t, truncated: name, text
+    48 region Filter application logs
+      605 text LAB 02
+      606 text Beginner
+      607 text 7 min
+      52 heading Filter application logs
+      54 paragraph
+        609 text Use grep, pipes, and redirection to turn a noisy log into a short incident report.
+      55 button View instructions
+      57 button Inspect an error
+    59 region Command and file workspace
+      60 tablist Workspace tools
+        61 tab Terminal, selected
+        63 tab Editor
+      65 button Expand, Description: Expand workspace, pressed: false
+      67 generic
+        68 button Clear terminal view, Description: Clear terminal view
+        69 button Restart shell, Description: Restart shell
+      70 tabpanel Terminal
+        72 element Stacklab workspace ready. learner@stacklab : search-logs $ cat -n app.log 1 INFO service started 2 WARN retrying request 3 ERROR database timeout 4 INFO request finished 5 ERROR payment queue stalled learner@stacklab : search-logs $ grep ERROR app.log | wc -l 2 learner@stacklab : search-logs $ grep ERROR app.log > errors.log && cat errors.log ERROR database timeout ERROR payment queue stalled learner@stacklab : search-logs $
+          73 generic
+
+[AX evidence truncated; observe before using undisplayed targets.]
+Screenshot reference: {"path":"/var/folders/t5/3pcs06_d6tnd5psczflhtgkh0000gp/T/manus-browser-artifacts-0aIMDw/screenshot-pSASu8/Filter application logs · Stacklab.png","mimeType":"image/png"}

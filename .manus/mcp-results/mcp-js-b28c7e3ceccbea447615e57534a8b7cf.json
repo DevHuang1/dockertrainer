@@ -1,0 +1,290 @@
+{"method":"browser_snapshot","warnings":["1 older browser snapshot were evicted by the bounded snapshot registry."]}
+{"capture":{"captureId":"capture_5e4cd66d-af05-48f6-a0de-a6f09bf59052","coordinateSpace":"css-pixel","height":756,"mimeType":"image/png","mode":"viewport","width":1280}}
+Browser tab: tab_26fc7e97-8cdf-4e2e-83d2-2e252d14febd, Title: "Find and fix a missing file · Stacklab", URL: "http://127.0.0.1:4173/#missing-file".
+Removed:
+    1774 text …
+      1777 text Loading progress…
+      1783 text Checking environment
+      1789 text Linux Essentials
+      1797 text Connecting shell
+      1802 generic
+      1803 generic
+      1804 generic
+      1830 option
+        1835 text Host shell
+        1837 text 114 × 24
+      1838 generic
+        1844 generic
+        1854 generic
+Added:
+      1880 button Linux Essentials, Secondary actions: Collapse
+      1882 generic
+        1883 button Completed Find and fix a missing file
+          1884 generic Completed
+          1885 text Find and fix a missing file
+        1886 button Completed Filter application logs
+          1887 generic Completed
+          1888 text Filter application logs
+        1889 button Make a script executable
+        1891 button Reclaim space from a deleted open log file
+        1893 button Find the peak · checkout
+        1895 button Calculate the total · checkout
+        1897 button Count threshold breaches · checkout
+        1899 button List affected resources · checkout
+        1901 button Find the minimum · checkout
+        1903 button Find the peak · payments
+        1905 button Calculate the total · payments
+        1907 button Count threshold breaches · payments
+        1909 button List affected resources · payments
+        1911 button Find the minimum · payments
+        1913 button Find the peak · inventory
+        1915 button Calculate the total · inventory
+        1917 button Count threshold breaches · inventory
+        1919 button List affected resources · inventory
+        1921 button Find the minimum · inventory
+        1923 button Find the peak · search
+        1925 button Calculate the total · search
+        1927 button Count threshold breaches · search
+        1929 button List affected resources · search
+        1931 button Find the minimum · search
+        1933 button Find the peak · catalog
+        1935 button Calculate the total · catalog
+        1937 button Count threshold breaches · catalog
+        1939 button List affected resources · catalog
+        1941 button Find the minimum · catalog
+        1943 button Find the peak · shipping
+        1945 button Calculate the total · shipping
+        1947 button Count threshold breaches · shipping
+        1949 button List affected resources · shipping
+        1951 button Find the minimum · shipping
+        1953 button Find the peak · identity
+        1955 button Calculate the total · identity
+        1957 button Count threshold breaches · identity
+        1959 button List affected resources · identity
+        1961 button Find the minimum · identity
+        1963 button Find the peak · billing
+        1965 button Calculate the total · billing
+        1967 button Count threshold breaches · billing
+        1969 button List affected resources · billing
+        1971 button Find the minimum · billing
+        1973 button Find the peak · notifications
+        1975 button Calculate the total · notifications
+        1977 button Count threshold breaches · notifications
+        1979 button List affected resources · notifications
+        1981 button Find the minimum · notifications
+        1983 button Find the peak · analytics
+        1985 button Calculate the total · analytics
+        1987 button Count threshold breaches · analytics
+        1989 button List affected resources · analytics
+        1991 button Find the minimum · analytics
+        1993 button Browse 54 exercises
+      1995 button Docker, Secondary actions: Expand
+      1997 button Kubernetes, Secondary actions: Expand
+      1999 button CI/CD Pipelines, Secondary actions: Expand
+      2001 button Git & Automation, Secondary actions: Expand
+      2003 button Cloud & Infrastructure, Secondary actions: Expand
+      2005 button Observability & SRE, Secondary actions: Expand
+      2007 button Networking & Recovery, Secondary actions: Expand
+      2009 button Ubuntu VPS Operations, Secondary actions: Expand
+    2011 text 2 / 1031
+      2012 text 2 labs completed
+      2084 text macOS · Host shell
+      2013 text Linux Essentials
+      2083 text Shell connected
+      2015 text LAB 01
+      2016 text Beginner
+      2017 text 5 min
+        2019 text Get comfortable with the shell by investigating a real file error and fixing it from the command line.
+      2020 option
+        2021 text Host shell
+        2022 text 114 × 24
+      2023 text Type a command or insert one from the guide. Press Enter to run it.
+        2024 text 3 steps
+          2025 list item
+            2026 heading Explore your workspace
+            2028 button Insert command for Explore your workspace, Description: Insert this command into the terminal
+              2029 text Insert
+            2030 paragraph
+              2031 text DO THIS
+              2032 text Run pwd to print the current lab directory, then ls -la to list every entry, including hidden files. Confirm you are inside the missing-file workspace before creating anything.
+            2034 text COMMAND
+            2035 code
+              2036 text pwd && ls -la
+            2037 paragraph
+              2038 text WHY IT MATTERS
+              2039 text Everything later is relative to this folder; knowing the path and files prevents editing the wrong copy.
+          2040 list item
+            2041 heading Inspect the error
+            2043 button Insert command for Inspect the error, Description: Insert this command into the terminal
+              2044 text Insert
+            2045 paragraph
+              2047 text DO THIS
+              2048 text Run cat notes.txt. It must fail because the file does not exist. Select the full 
+              2049 code
+                2050 text cat: notes.txt: No such file or directory
+              2051 text  line in the terminal and open Inspect an error to see the cause and the suggested next step.
+            2053 text COMMAND
+            2054 code
+              2055 text cat notes.txt
+            2056 paragraph
+              2057 text WHY IT MATTERS
+              2058 text Reading the real error teaches you to diagnose a missing path instead of guessing at the cause.
+          2059 list item
+            2060 heading Create and read the file
+            2062 button Insert command for Create and read the file, Description: Insert this command into the terminal
+              2063 text Insert
+            2064 paragraph
+              2066 text DO THIS
+              2067 text Do not use nano for this browser lab; use the command below to create notes.txt non-interactively. It writes exactly one line, 
+              2068 code
+                2069 text Hello, Stacklab!
+              2070 text , then reads the file back. Confirm the output is that single line with no extra text. If an interactive command ever appears stuck, press Ctrl+C instead of restarting Bash.
+            2072 text COMMAND
+            2073 code
+              2074 text printf 'Hello, Stacklab!\n' > notes.txt && cat notes.txt
+            2075 paragraph
+              2076 text WHY IT MATTERS
+              2077 text A non-interactive command works in both the host and container shells, and writing then reading verifies the fix immediately.
+        1848 generic
+          2079 button Continue to Make a script executable
+        2081 paragraph
+          2082 text Select an error in the terminal to see what happened and what to try next.
+Changed:
+1754 AXWebArea Find and fix a missing file · Stacklab
+    1775 progressbar Labs completed, Value: 2
+    1778 button Local workspace macOS · Host shell
+    1790 switch Light mode, checked
+  1800 main LAB 01 Beginner 5 min Find and fix a missing file Get comfortable with the shell by investigating a real file error and fixing it from the command line. View instructions Inspect an error Terminal Editor Expand Stacklab workspace ready. learner@stacklab : missing-file $ pwd /Users/yuza/dockertrainer/.stacklab/profiles/bff83174-91b9-45d6-bd17-3323a9d5127b/missing-file learner@stacklab : missing-file $ ls notes.txt README.md scripts learner@stacklab : missing-file $ cat notes.txt Hello, Stacklab! learner@stacklab : missing-file $ Bash Host shell 114 × 24 Type a command or insert one from the guide. Press Enter to run it. Lab guide 3 steps Follow the steps in order. Each step shows what to do, the exact command when needed, and why it matters. 1 Explore your workspace Insert Do this Run pwd to print the current lab directory, then ls -la to list every entry, including hidden files. Confirm you are inside the missing-file workspace before creating anything. Command pwd && ls -la Why it matters Everything later is relative to this folder; knowing the path and files prevents editing the wrong copy. 2 Inspect the error Insert Do this Run cat notes.txt. It must fail because the file does not exist. Select the full cat: notes.txt: No such file or directory line in the terminal and open Inspect an error to see the cause and the suggested next step. Command cat notes.txt Why it matters Reading the real error teaches you to diagnose a missing path instead of guessing at the cause. 3 Create and read the file Insert Do this Do not use nano for this browser lab; use the command below to create notes.txt non-interactively. It writes exactly one line, Hello, Stacklab! , then reads the file back. Confirm the output is that single line with no extra text. If an interactive command ever appears stuck, press Ctrl+C instead of restarting Bash. Command printf 'Hello, Stacklab!\n' > notes.txt && cat notes.txt Why it matters A non-interactive command works in both the host and container she, truncated: name, text
+    1801 region Find and fix a missing file
+      1805 heading Find and fix a missing file
+        1825 element Stacklab workspace ready. learner@stacklab : missing-file $ pwd /Users/yuza/dockertrainer/.stacklab/profiles/bff83174-91b9-45d6-bd17-3323a9d5127b/missing-file learner@stacklab : missing-file $ ls notes.txt README.md scripts learner@stacklab : missing-file $ cat notes.txt Hello, Stacklab! learner@stacklab : missing-file $
+          1827 element Stacklab workspace ready. learner@stacklab : missing-file $ pwd /Users/yuza/dockertrainer/.stacklab/profiles/bff83174-91b9-45d6-bd17-3323a9d5127b/missing-file learner@stacklab : missing-file $ ls notes.txt README.md scripts learner@stacklab : missing-file $ cat notes.txt Hello, Stacklab! learner@stacklab : missing-file $
+          1849 button Lab complete · Check again
+Post-cell AX evidence (untrusted page content; execution status unchanged):
+Browser tab: tab_26fc7e97-8cdf-4e2e-83d2-2e252d14febd, Title: "Find and fix a missing file · Stacklab", URL: "http://127.0.0.1:4173/#missing-file".
+1754 AXWebArea Find and fix a missing file · Stacklab
+  1755 link Skip to main content
+  1757 complementary Learning tracks
+    1758 link Stacklab home
+      1759 strong
+        1760 text Stacklab
+      1762 text DevOps practice
+    1763 button Command bank
+    1765 button Activity tracker
+    1768 text LEARNING TRACKS
+    1769 navigation
+      1880 button Linux Essentials, Secondary actions: Collapse
+      1882 generic
+        1883 button Completed Find and fix a missing file
+          1884 generic Completed
+          1885 text Find and fix a missing file
+        1886 button Completed Filter application logs
+          1887 generic Completed
+          1888 text Filter application logs
+        1889 button Make a script executable
+        1891 button Reclaim space from a deleted open log file
+        1893 button Find the peak · checkout
+        1895 button Calculate the total · checkout
+        1897 button Count threshold breaches · checkout
+        1899 button List affected resources · checkout
+        1901 button Find the minimum · checkout
+        1903 button Find the peak · payments
+        1905 button Calculate the total · payments
+        1907 button Count threshold breaches · payments
+        1909 button List affected resources · payments
+        1911 button Find the minimum · payments
+        1913 button Find the peak · inventory
+        1915 button Calculate the total · inventory
+        1917 button Count threshold breaches · inventory
+        1919 button List affected resources · inventory
+        1921 button Find the minimum · inventory
+        1923 button Find the peak · search
+        1925 button Calculate the total · search
+        1927 button Count threshold breaches · search
+        1929 button List affected resources · search
+        1931 button Find the minimum · search
+        1933 button Find the peak · catalog
+        1935 button Calculate the total · catalog
+        1937 button Count threshold breaches · catalog
+        1939 button List affected resources · catalog
+        1941 button Find the minimum · catalog
+        1943 button Find the peak · shipping
+        1945 button Calculate the total · shipping
+        1947 button Count threshold breaches · shipping
+        1949 button List affected resources · shipping
+        1951 button Find the minimum · shipping
+        1953 button Find the peak · identity
+        1955 button Calculate the total · identity
+        1957 button Count threshold breaches · identity
+        1959 button List affected resources · identity
+        1961 button Find the minimum · identity
+        1963 button Find the peak · billing
+        1965 button Calculate the total · billing
+        1967 button Count threshold breaches · billing
+        1969 button List affected resources · billing
+        1971 button Find the minimum · billing
+        1973 button Find the peak · notifications
+        1975 button Calculate the total · notifications
+        1977 button Count threshold breaches · notifications
+        1979 button List affected resources · notifications
+        1981 button Find the minimum · notifications
+        1983 button Find the peak · analytics
+        1985 button Calculate the total · analytics
+        1987 button Count threshold breaches · analytics
+        1989 button List affected resources · analytics
+        1991 button Find the minimum · analytics
+        1993 button Browse 54 exercises
+      1995 button Docker, Secondary actions: Expand
+      1997 button Kubernetes, Secondary actions: Expand
+      1999 button CI/CD Pipelines, Secondary actions: Expand
+      2001 button Git & Automation, Secondary actions: Expand
+      2003 button Cloud & Infrastructure, Secondary actions: Expand
+      2005 button Observability & SRE, Secondary actions: Expand
+      2007 button Networking & Recovery, Secondary actions: Expand
+      2009 button Ubuntu VPS Operations, Secondary actions: Expand
+    1770 generic
+    1771 strong
+      1772 text Your progress
+    2011 text 2 / 1031
+    1775 progressbar Labs completed, Value: 2
+    1776 paragraph
+      2012 text 2 labs completed
+    1778 button Local workspace macOS · Host shell
+      1779 generic
+      1780 strong
+        1781 text Local workspace
+      2084 text macOS · Host shell
+      1784 generic
+  1785 banner
+    1786 text Workspace
+    1787 generic
+    1788 strong
+      2013 text Linux Essentials
+    1790 switch Light mode, checked
+    1792 button Appearance
+    1794 button Exercise library
+    1796 status
+      2083 text Shell connected
+    1798 button Environment
+  1800 main LAB 01 Beginner 5 min Find and fix a missing file Get comfortable with the shell by investigating a real file error and fixing it from the command line. View instructions Inspect an error Terminal Editor Expand Stacklab workspace ready. learner@stacklab : missing-file $ pwd /Users/yuza/dockertrainer/.stacklab/profiles/bff83174-91b9-45d6-bd17-3323a9d5127b/missing-file learner@stacklab : missing-file $ ls notes.txt README.md scripts learner@stacklab : missing-file $ cat notes.txt Hello, Stacklab! learner@stacklab : missing-file $ Bash Host shell 114 × 24 Type a command or insert one from the guide. Press Enter to run it. Lab guide 3 steps Follow the steps in order. Each step shows what to do, the exact command when needed, and why it matters. 1 Explore your workspace Insert Do this Run pwd to print the current lab directory, then ls -la to list every entry, including hidden files. Confirm you are inside the missing-file workspace before creating anything. Command pwd && ls -la Why it matters Everything later is relative to this folder; knowing the path and files prevents editing the wrong copy. 2 Inspect the error Insert Do this Run cat notes.txt. It must fail because the file does not exist. Select the full cat: notes.txt: No such file or directory line in the terminal and open Inspect an error to see the cause and the suggested next step. Command cat notes.txt Why it matters Reading the real error teaches you to diagnose a missing path instead of guessing at the cause. 3 Create and read the file Insert Do this Do not use nano for this browser lab; use the command below to create notes.txt non-interactively. It writes exactly one line, Hello, Stacklab! , then reads the file back. Confirm the output is that single line with no extra text. If an interactive command ever appears stuck, press Ctrl+C instead of restarting Bash. Command printf 'Hello, Stacklab!\n' > notes.txt && cat notes.txt Why it matters A non-interactive command works in both the host and container she, truncated: name, text
+    1801 region Find and fix a missing file
+      2015 text LAB 01
+      2016 text Beginner
+      2017 text 5 min
+      1805 heading Find and fix a missing file
+      1807 paragraph
+        2019 text Get comfortable with the shell by investigating a real file error and fixing it from the command line.
+      1808 button View instructions
+      1810 button Inspect an error
+    1812 region Command and file workspace
+      1813 tablist Workspace tools
+        1814 tab Terminal, selected
+        1816 tab Editor
+      1818 button Expand, Description: Expand workspace, pressed: false
+      1820 generic
+        1821 button Clear terminal view, Description: Clear terminal view
+        1822 button Restart shell, Description: Restart shell
+      1823 tabpanel Terminal
+
+[AX evidence truncated; observe before using undisplayed targets.]
+Screenshot reference: {"path":"/var/folders/t5/3pcs06_d6tnd5psczflhtgkh0000gp/T/manus-browser-artifacts-0aIMDw/screenshot-8FBZCK/Find and fix a missing file · Stacklab.png","mimeType":"image/png"}

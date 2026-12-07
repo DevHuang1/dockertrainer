@@ -1,0 +1,273 @@
+{"method":"browser_snapshot","warnings":["1 older browser snapshot were evicted by the bounded snapshot registry."]}
+{"capture":{"captureId":"capture_069a30cb-333f-4cf4-9a94-28b301f46ac9","coordinateSpace":"css-pixel","height":756,"mimeType":"image/png","mode":"viewport","width":1280}}
+Browser tab: tab_4ff46fa1-0a88-4b0c-a83a-b5f52f9e4087, Title: "Filter application logs · Stacklab", URL: "http://127.0.0.1:4173/#search-logs".
+Removed:
+      1079 text Showing 1–12 of 105 exercises
+      1080 button Linux Essentials · Guided lab · Beginner Filter application logs Completed
+        1082 text Linux Essentials · Guided lab · Beginner
+        1083 strong
+          1084 text Filter application logs
+        1085 text Completed
+      1086 button Linux Essentials · Workplace incidents · Advanced Reclaim space from a deleted open log file 20 min
+        1088 text Linux Essentials · Workplace incidents · Advanced
+        1089 strong
+          1090 text Reclaim space from a deleted open log file
+        1091 text 20 min
+      1092 button Linux Essentials · Filesystem capacity · Beginner Find the peak · catalog 6 min
+        1094 text Linux Essentials · Filesystem capacity · Beginner
+        1095 strong
+          1096 text Find the peak · catalog
+        1097 text 6 min
+      1098 button Linux Essentials · Filesystem capacity · Beginner Calculate the total · catalog 6 min
+        1100 text Linux Essentials · Filesystem capacity · Beginner
+        1101 strong
+          1102 text Calculate the total · catalog
+        1103 text 6 min
+      1104 button Linux Essentials · Filesystem capacity · Beginner Count threshold breaches · catalog 6 min
+        1106 text Linux Essentials · Filesystem capacity · Beginner
+        1107 strong
+          1108 text Count threshold breaches · catalog
+        1109 text 6 min
+      1110 button Linux Essentials · Filesystem capacity · Beginner List affected resources · catalog 6 min
+        1112 text Linux Essentials · Filesystem capacity · Beginner
+        1113 strong
+          1114 text List affected resources · catalog
+        1115 text 6 min
+      1116 button Linux Essentials · Filesystem capacity · Beginner Find the minimum · catalog 6 min
+        1118 text Linux Essentials · Filesystem capacity · Beginner
+        1119 strong
+          1120 text Find the minimum · catalog
+        1121 text 6 min
+      1122 button Docker · Guided lab · Beginner Run your first container 8 min
+        1124 text Docker · Guided lab · Beginner
+        1125 strong
+          1126 text Run your first container
+        1127 text 8 min
+      1128 button Docker · Compose services · Intermediate Pin the service image · catalog 6 min
+        1130 text Docker · Compose services · Intermediate
+        1131 strong
+          1132 text Pin the service image · catalog
+        1133 text 6 min
+      1134 button Docker · Compose services · Intermediate Set the restart policy · catalog 6 min
+        1136 text Docker · Compose services · Intermediate
+        1137 strong
+          1138 text Set the restart policy · catalog
+        1139 text 6 min
+      1140 button Docker · Compose services · Intermediate Limit process count · catalog 6 min
+        1142 text Docker · Compose services · Intermediate
+        1143 strong
+          1144 text Limit process count · catalog
+        1145 text 6 min
+      1146 button Docker · Compose services · Intermediate Set application concurrency · catalog 6 min
+        1148 text Docker · Compose services · Intermediate
+        1149 strong
+          1150 text Set application concurrency · catalog
+        1151 text 6 min
+    1152 text Page 1 of 9
+Added:
+      1154 text Showing 13–24 of 105 exercises
+      1155 button Docker · Compose services · Intermediate Make the root filesystem read-only · catalog 6 min
+        1157 text Docker · Compose services · Intermediate
+        1158 strong
+          1159 text Make the root filesystem read-only · catalog
+        1160 text 6 min
+      1161 button Docker · Container telemetry · Beginner Find the peak · catalog 6 min
+        1163 text Docker · Container telemetry · Beginner
+        1164 strong
+          1165 text Find the peak · catalog
+        1166 text 6 min
+      1167 button Docker · Container telemetry · Beginner Calculate the total · catalog 6 min
+        1169 text Docker · Container telemetry · Beginner
+        1170 strong
+          1171 text Calculate the total · catalog
+        1172 text 6 min
+      1173 button Docker · Container telemetry · Beginner Count threshold breaches · catalog 6 min
+        1175 text Docker · Container telemetry · Beginner
+        1176 strong
+          1177 text Count threshold breaches · catalog
+        1178 text 6 min
+      1179 button Docker · Container telemetry · Beginner List affected resources · catalog 6 min
+        1181 text Docker · Container telemetry · Beginner
+        1182 strong
+          1183 text List affected resources · catalog
+        1184 text 6 min
+      1185 button Docker · Container telemetry · Beginner Find the minimum · catalog 6 min
+        1187 text Docker · Container telemetry · Beginner
+        1188 strong
+          1189 text Find the minimum · catalog
+        1190 text 6 min
+      1191 button Kubernetes · Workplace incidents · Advanced Recover a backlogged worker pool 20 min
+        1193 text Kubernetes · Workplace incidents · Advanced
+        1194 strong
+          1195 text Recover a backlogged worker pool
+        1196 text 20 min
+      1197 button Kubernetes · Deployment settings · Intermediate Set replica count · catalog 6 min
+        1199 text Kubernetes · Deployment settings · Intermediate
+        1200 strong
+          1201 text Set replica count · catalog
+        1202 text 6 min
+      1203 button Kubernetes · Deployment settings · Intermediate Reserve container memory · catalog 6 min
+        1205 text Kubernetes · Deployment settings · Intermediate
+        1206 strong
+          1207 text Reserve container memory · catalog
+        1208 text 6 min
+      1209 button Kubernetes · Deployment settings · Intermediate Set rollout deadline · catalog 6 min
+        1211 text Kubernetes · Deployment settings · Intermediate
+        1212 strong
+          1213 text Set rollout deadline · catalog
+        1214 text 6 min
+      1215 button Kubernetes · Deployment settings · Intermediate Keep rollout history · catalog 6 min
+        1217 text Kubernetes · Deployment settings · Intermediate
+        1218 strong
+          1219 text Keep rollout history · catalog
+        1220 text 6 min
+      1221 button Kubernetes · Deployment settings · Intermediate Pin the deployed image · catalog 6 min
+        1223 text Kubernetes · Deployment settings · Intermediate
+        1224 strong
+          1225 text Pin the deployed image · catalog
+        1226 text 6 min
+    1227 text Page 2 of 9
+Changed:
+    1069 button Previous
+Post-cell AX evidence (untrusted page content; execution status unchanged):
+Browser tab: tab_4ff46fa1-0a88-4b0c-a83a-b5f52f9e4087, Title: "Filter application logs · Stacklab", URL: "http://127.0.0.1:4173/#search-logs".
+1 AXWebArea Filter application logs · Stacklab
+  2 link Skip to main content
+  5 link Stacklab home
+  10 button Command bank
+  12 button Activity tracker
+  829 button Linux Essentials
+  832 button Find and fix a missing file
+  835 button Filter application logs
+  838 button Make a script executable
+  840 button Reclaim space from a deleted open log file
+  842 button Find the peak · checkout
+  844 button Calculate the total · checkout
+  846 button Count threshold breaches · checkout
+  848 button List affected resources · checkout
+  850 button Find the minimum · checkout
+  852 button Find the peak · payments
+  854 button Calculate the total · payments
+  856 button Count threshold breaches · payments
+  858 button List affected resources · payments
+  860 button Find the minimum · payments
+  862 button Find the peak · inventory
+  864 button Calculate the total · inventory
+  866 button Count threshold breaches · inventory
+  868 button List affected resources · inventory
+  870 button Find the minimum · inventory
+  872 button Find the peak · search
+  874 button Calculate the total · search
+  876 button Count threshold breaches · search
+  878 button List affected resources · search
+  880 button Find the minimum · search
+  882 button Find the peak · catalog
+  884 button Calculate the total · catalog
+  886 button Count threshold breaches · catalog
+  888 button List affected resources · catalog
+  890 button Find the minimum · catalog
+  892 button Find the peak · shipping
+  894 button Calculate the total · shipping
+  896 button Count threshold breaches · shipping
+  898 button List affected resources · shipping
+  900 button Find the minimum · shipping
+  902 button Find the peak · identity
+  904 button Calculate the total · identity
+  906 button Count threshold breaches · identity
+  908 button List affected resources · identity
+  910 button Find the minimum · identity
+  912 button Find the peak · billing
+  914 button Calculate the total · billing
+  916 button Count threshold breaches · billing
+  918 button List affected resources · billing
+  920 button Find the minimum · billing
+  922 button Find the peak · notifications
+  924 button Calculate the total · notifications
+  926 button Count threshold breaches · notifications
+  928 button List affected resources · notifications
+  930 button Find the minimum · notifications
+  932 button Find the peak · analytics
+  934 button Calculate the total · analytics
+  936 button Count threshold breaches · analytics
+  938 button List affected resources · analytics
+  940 button Find the minimum · analytics
+  942 button Browse 54 exercises
+  944 button Docker
+  946 button Kubernetes
+  948 button CI/CD Pipelines
+  950 button Git & Automation
+  952 button Cloud & Infrastructure
+  954 button Observability & SRE
+  956 button Networking & Recovery
+  958 button Ubuntu VPS Operations
+  25 button Local workspace macOS · Host shell
+  37 switch Dark mode
+  39 button Appearance
+  41 button Exercise library
+  45 button Environment
+  47 element LAB 02 Beginner 7 min Filter application logs Use grep, pipes, and redirection to turn a noisy log into a short incident report. View instructions Inspect an error Terminal Editor Expand Stacklab workspace ready. learner@stacklab : search-logs $ cat -n app.log 1 INFO service started 2 WARN retrying request 3 ERROR database timeout 4 INFO request finished 5 ERROR payment queue stalled learner@stacklab : search-logs $ grep ERROR app.log | wc -l 2 learner@stacklab : search-logs $ grep ERROR app.log > errors.log && cat errors.log ERROR database timeout ERROR payment queue stalled learner@stacklab : search-logs $ Restart shell Bash Host shell 114 × 24 Type a command or insert one from the guide. Press Enter to run it. Lab guide 3 steps Follow the steps in order. Each step shows what to do, the exact command when needed, and why it matters. 1 Read the raw log Insert Do this Run cat -n app.log to print all five log lines with 1-based line numbers. Identify every line that starts with ERROR and note its line number for the investigation. Command cat -n app.log Why it matters Line numbers give you a shared reference for the rest of the investigation. 2 Count errors with a pipe Insert Do this Run grep ERROR app.log | wc -l. The result must be a single integer equal to the number of lines that begin with ERROR; do not count INFO or WARN lines. Command grep ERROR app.log | wc -l Why it matters A count turns a noisy log into a measurable symptom before you filter further. 3 Save the matches Insert Do this Run grep ERROR app.log > errors.log, then cat errors.log. errors.log must contain only the two ERROR lines, in their original order, with no INFO or WARN lines. Command grep ERROR app.log > errors.log && cat errors.log Why it matters A saved report is what the next person can read without rerunning your commands. errors.log contains exactly the matching error lines. Lab complete · Check again Continue to Make a script executable Error inspector Select an error in the terminal t, truncated: name, text
+    55 button View instructions
+    57 button Inspect an error
+    61 tab Terminal
+    63 tab Editor
+    65 button Expand workspace
+    68 button Clear terminal view
+    69 button Restart shell
+    72 element Stacklab workspace ready. learner@stacklab : search-logs $ cat -n app.log 1 INFO service started 2 WARN retrying request 3 ERROR database timeout 4 INFO request finished 5 ERROR payment queue stalled learner@stacklab : search-logs $ grep ERROR app.log | wc -l 2 learner@stacklab : search-logs $ grep ERROR app.log > errors.log && cat errors.log ERROR database timeout ERROR payment queue stalled learner@stacklab : search-logs $
+      74 element Stacklab workspace ready. learner@stacklab : search-logs $ cat -n app.log 1 INFO service started 2 WARN retrying request 3 ERROR database timeout 4 INFO request finished 5 ERROR payment queue stalled learner@stacklab : search-logs $ grep ERROR app.log | wc -l 2 learner@stacklab : search-logs $ grep ERROR app.log > errors.log && cat errors.log ERROR database timeout ERROR payment queue stalled learner@stacklab : search-logs $
+        76 text field Terminal input
+    806 button Restart shell
+    610 option
+    95 button Lab complete · Check again
+    469 button Continue to Make a script executable
+  101 option
+  102 option
+  103 option
+  104 option
+  105 option
+  106 option
+  107 option
+  108 option
+  109 option
+  110 option
+  111 option
+  112 option
+  113 option
+  114 option
+  115 option
+  116 option
+  117 option
+  962 dialog Exercise library
+    963 heading Exercise library
+    965 paragraph
+      966 text Choose a skill to practice in your terminal or editor.
+    967 button Close library
+    968 LabelText Search
+      970 search text field Search, Value: log
+    971 LabelText
+      972 text Track
+      973 combo box Track, Value: All tracks, Secondary actions: Expand
+        974 option All tracks, selected
+        975 option Linux Essentials
+        976 option Docker
+        977 option Kubernetes
+        978 option CI/CD Pipelines
+        979 option Git & Automation
+        980 option Cloud & Infrastructure
+        981 option Observability & SRE
+        982 option Networking & Recovery
+        983 option Ubuntu VPS Operations
+    984 LabelText
+      985 text Difficulty
+      986 combo box Difficulty, Value: All levels, Secondary actions: Expand
+        118 option All levels, selected
+        119 option Beginner
+        120 option Intermediate
+        121 option Advanced
+    987 LabelText
+      988 text Progress
+      989 combo box Progress, Value: Any progress, Secondary actions: Expand
+        122 option Any progress, selected
+
+[AX evidence truncated; observe before using undisplayed targets.]
+Screenshot reference: {"path":"/var/folders/t5/3pcs06_d6tnd5psczflhtgkh0000gp/T/manus-browser-artifacts-0aIMDw/screenshot-4Eslft/Filter application logs · Stacklab.png","mimeType":"image/png"}
