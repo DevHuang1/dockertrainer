@@ -105,6 +105,7 @@ $('appearance').addEventListener('change', () => {
   saveAppearance();
 });
 $('appearance-open').onclick = () => $('appearance').showModal();
+$('reset-layout').onclick = resetLayout;
 themeToggle.addEventListener('click', () => {
   const dark = themeToggle.getAttribute('aria-checked') === 'true';
   controls.mode.value = dark ? 'light' : 'dark';
@@ -135,21 +136,34 @@ function updateSeparatorValues() {
   if (rail) document.querySelector('[data-resize="rail"]')?.setAttribute('aria-valuenow', String(Math.round(rail)));
   if (bench) document.querySelector('[data-resize="bench"]')?.setAttribute('aria-valuenow', String(Math.round(bench)));
 }
+function sidebarLimit() { return Math.min(420, Math.max(180, innerWidth * 0.32)); }
+function railLimit() { return Math.min(620, Math.max(280, innerWidth * 0.35)); }
 function applyLayout() {
-  if (Number.isFinite(Number(layout.sidebar))) appShell.style.setProperty('--sidebar-width', clampLayout(Number(layout.sidebar), 180, 420) + 'px');
-  if (Number.isFinite(Number(layout.rail))) appShell.style.setProperty('--right-rail-width', clampLayout(Number(layout.rail), 280, 620) + 'px');
+  if (Number.isFinite(Number(layout.sidebar))) appShell.style.setProperty('--sidebar-width', clampLayout(Number(layout.sidebar), 180, sidebarLimit()) + 'px');
+  if (Number.isFinite(Number(layout.rail))) appShell.style.setProperty('--right-rail-width', clampLayout(Number(layout.rail), 280, railLimit()) + 'px');
   if (Number.isFinite(Number(layout.bench))) document.documentElement.style.setProperty('--bench-height', clampLayout(Number(layout.bench), 420, Math.max(500, innerHeight - 100)) + 'px');
   updateSeparatorValues();
+}
+function resetLayout() {
+  for (const [key, property] of [['sidebar', '--sidebar-width'], ['rail', '--right-rail-width']]) {
+    delete layout[key];
+    appShell.style.removeProperty(property);
+  }
+  delete layout.bench;
+  document.documentElement.style.removeProperty('--bench-height');
+  try { localStorage.removeItem(layoutKey); } catch {}
+  updateSeparatorValues();
+  resize();
 }
 function setPaneSize(kind, delta) {
   if (kind === 'sidebar') {
     const current = document.querySelector('.sidebar')?.getBoundingClientRect().width || 256;
-    const width = clampLayout(current + delta, 180, Math.min(420, innerWidth * 0.45));
+    const width = clampLayout(current + delta, 180, sidebarLimit());
     appShell.style.setProperty('--sidebar-width', width + 'px');
     layout.sidebar = width;
   } else if (kind === 'rail') {
     const current = document.querySelector('.lab-panels')?.getBoundingClientRect().width || 344;
-    const width = clampLayout(current - delta, 280, Math.min(620, innerWidth * 0.55));
+    const width = clampLayout(current - delta, 280, railLimit());
     appShell.style.setProperty('--right-rail-width', width + 'px');
     layout.rail = width;
   } else {
@@ -164,7 +178,7 @@ function setPaneSize(kind, delta) {
 }
 
 applyLayout();
-window.addEventListener('resize', updateSeparatorValues);
+window.addEventListener('resize', applyLayout);
 
 for (const handle of document.querySelectorAll('[data-resize]')) {
   handle.addEventListener('pointerdown', event => {
@@ -181,11 +195,11 @@ for (const handle of document.querySelectorAll('[data-resize]')) {
     document.body.classList.add(kind === 'bench' ? 'resizing-row' : 'resizing-col');
     const move = moveEvent => {
       if (kind === 'sidebar') {
-        const width = clampLayout(sidebar + moveEvent.clientX - startX, 180, Math.min(420, innerWidth * 0.45));
+        const width = clampLayout(sidebar + moveEvent.clientX - startX, 180, sidebarLimit());
         appShell.style.setProperty('--sidebar-width', width + 'px');
         layout.sidebar = width;
       } else if (kind === 'rail') {
-        const width = clampLayout(rail - (moveEvent.clientX - startX), 280, Math.min(620, innerWidth * 0.55));
+        const width = clampLayout(rail - (moveEvent.clientX - startX), 280, railLimit());
         appShell.style.setProperty('--right-rail-width', width + 'px');
         layout.rail = width;
       } else {
