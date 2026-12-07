@@ -107,6 +107,10 @@
             <section class="panel guide" aria-labelledby="guide-heading">
               <div class="panel-head"><span class="panel-icon guide-icon" id="guide-icon"></span><h2 id="guide-heading" tabindex="-1">Lab guide</h2><span id="guide-position"></span></div>
               <p class="guide-intro">Follow the steps in order. Each step shows what to do, the exact command when needed, and why it matters.</p>
+              <div class="guide-reveals" id="guide-reveals">
+                <button class="button reveal-toggle" type="button" data-reveal="hints" aria-expanded="false">Show all hints</button>
+                <button class="button reveal-toggle" type="button" data-reveal="answers" aria-expanded="false">Show all answers</button>
+              </div>
               <ol id="guide-steps" class="guide-steps"></ol>
               <div class="guide-foot"><p class="check-result" id="check-result" role="status" hidden></p><button class="button check-button" type="button" id="check-lab" disabled></button><button type="button" class="button reset-lab" id="reset-lab">Reset lab</button><button type="button" class="button next-exercise" id="next-exercise" hidden></button></div>
             </section>

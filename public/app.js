@@ -256,6 +256,10 @@ function renderLab() {
   $('lab-title').textContent = lab.title;
   $('lab-description').textContent = lab.description;
   $('guide-position').textContent = count(lab.steps.length, 'step');
+  for (const button of document.querySelectorAll('[data-reveal]')) {
+    button.setAttribute('aria-expanded', 'false');
+    button.textContent = button.dataset.reveal === 'hints' ? 'Show all hints' : 'Show all answers';
+  }
   const outputHint = step => {
     if (!step.command) return 'Complete the file described above, then choose Check lab to verify it.';
     const matches = String(step.detail || '').match(/(?:The output|It must|The result|The mapping|The final|Confirm|Finally|must print|must contain|should show|should be)[^.?!]*(?:[.?!]|$)/gi);
@@ -271,6 +275,12 @@ function renderLab() {
     ${step.command ? `<div class="step-command"><span class="step-label">Command</span><code class="command-code">${highlightCommand(step.command)}</code></div>` : ''}
     <p class="step-result"><span class="step-label">Output to expect</span>${inline(outputHint(step))}</p>
     ${step.why ? `<p class="step-why"><span class="step-label">Why it matters</span>${inline(step.why)}</p>` : ''}
+    ${(step.hint || step.answer) ? `<div class="step-reveals">
+      ${step.hint ? `<button class="reveal-toggle" type="button" data-hint="${index}" aria-expanded="false" aria-controls="hint-${index}">Small hint</button>` : ''}
+      ${step.answer ? `<button class="reveal-toggle" type="button" data-answer="${index}" aria-expanded="false" aria-controls="answer-${index}">Show answer</button>` : ''}
+    </div>` : ''}
+    ${step.hint ? `<p class="step-hint-text" id="hint-${index}" data-hint-panel="${index}" hidden><span class="step-label">Hint</span>${inline(step.hint)}</p>` : ''}
+    ${step.answer ? `<div class="step-answer-box" id="answer-${index}" data-answer-panel="${index}" hidden><span class="step-label">Answer</span><pre>${escape(step.answer)}</pre></div>` : ''}
   </li>`).join('');
   renderCheck();
   renderRuntimeBanner();
@@ -1008,6 +1018,41 @@ document.addEventListener('click', event => {
     }
   }
   if (button.dataset.lab) selectLab(button.dataset.lab);
+  if (button.dataset.reveal) {
+    const kind = button.dataset.reveal;
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    const panelAttribute = kind === 'hints' ? 'data-hint-panel' : 'data-answer-panel';
+    const toggleAttribute = kind === 'hints' ? 'data-hint' : 'data-answer';
+    const panels = document.querySelectorAll(`[${panelAttribute}]`);
+    panels.forEach(panel => { panel.hidden = !open; });
+    document.querySelectorAll(`[${toggleAttribute}]`).forEach(toggle => {
+      toggle.setAttribute('aria-expanded', String(open));
+      if (kind === 'hints') toggle.textContent = open ? 'Hide hint' : 'Small hint';
+      if (kind === 'answers') toggle.textContent = open ? 'Hide answer' : 'Show answer';
+    });
+    button.setAttribute('aria-expanded', String(open));
+    button.textContent = kind === 'hints'
+      ? (open ? 'Hide all hints' : 'Show all hints')
+      : (open ? 'Hide all answers' : 'Show all answers');
+  }
+  if (button.hasAttribute('data-hint')) {
+    const panel = document.getElementById(`hint-${button.dataset.hint}`);
+    if (panel) {
+      const open = panel.hidden;
+      panel.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = open ? 'Hide hint' : 'Small hint';
+    }
+  }
+  if (button.hasAttribute('data-answer')) {
+    const panel = document.getElementById(`answer-${button.dataset.answer}`);
+    if (panel) {
+      const open = panel.hidden;
+      panel.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = open ? 'Hide answer' : 'Show answer';
+    }
+  }
   if (button.hasAttribute('data-command')) insertCommand(state.lab.steps[Number(button.dataset.command)].command);
   if (button.hasAttribute('data-edit')) {
     showTab('editor');

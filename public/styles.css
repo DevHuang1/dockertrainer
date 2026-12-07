@@ -605,3 +605,29 @@ html[data-mode="dark"] .step-command .step-label { color: var(--accent); backgro
 @media (max-width: 790px) {
   .panel.guide { max-height: 70dvh; }
 }
+
+.guide-reveals { display: flex; flex-wrap: wrap; gap: 7px; padding: 0 14px 9px; }
+.reveal-toggle {
+  border: 1px solid #e3e2f5; border-radius: 6px; background: #faf9ff; color: #5e50c5;
+  padding: 4px 8px; font-size: .72rem; font-weight: 700; cursor: pointer;
+}
+.reveal-toggle:hover { background: #f1eeff; border-color: #d8d3f2; }
+.step-reveals { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.step-hint-text, .step-answer-box {
+  grid-column: 2 / -1; margin-top: 6px !important; padding: 8px 9px; border-radius: 7px;
+  font-size: .79rem; line-height: 1.45; overflow-wrap: anywhere;
+}
+.step-hint-text { border-left: 3px solid #e7c568; background: #fffaf0; color: #6f5a24; }
+.step-hint-text .step-label { color: #7a5a12; background: #fff0c9; }
+.step-answer-box { border: 1px solid #d9e6f5; background: #f5f9ff; color: #31445f; }
+.step-answer-box .step-label { color: #315a86; background: #e3effc; }
+.step-answer-box pre {
+  margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere;
+  font-family: var(--code); font-size: .75rem; line-height: 1.5; color: #2f3a52;
+}
+html[data-mode="dark"] .reveal-toggle { background: var(--raised); border-color: var(--line); color: var(--accent); }
+html[data-mode="dark"] .step-hint-text { background: #382e20; border-left-color: #a88942; color: #f4d3a5; }
+html[data-mode="dark"] .step-hint-text .step-label { color: #f4d3a5; background: #4a3b25; }
+html[data-mode="dark"] .step-answer-box { background: #1d2a3a; border-color: #334b66; color: #cfdef2; }
+html[data-mode="dark"] .step-answer-box .step-label { color: #b9d7ff; background: #263b52; }
+html[data-mode="dark"] .step-answer-box pre { color: #d8e6f8; }
