@@ -238,8 +238,8 @@ function renderNavigation() {
   }).join('');
   const ids = state.tracks.filter(track => track.core !== false).flatMap(track => track.labs.map(lab => lab.id));
   const completed = ids.filter(id => state.completed.has(id)).length;
-  $('progress-count').textContent = `${completed} / ${ids.length}`;
-  $('progress-label').textContent = count(completed, 'lab') + ' completed';
+  $('progress-count').textContent = `${completed} / ${ids.length} core`;
+  $('progress-label').textContent = count(completed, 'core lab') + ' completed';
   const progress = document.querySelector('.progress-meter');
   progress.setAttribute('aria-valuemax', ids.length);
   progress.setAttribute('aria-valuenow', completed);
