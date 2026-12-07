@@ -257,7 +257,7 @@ function renderLab() {
   $('lab-description').textContent = lab.description;
   $('guide-position').textContent = count(lab.steps.length, 'step');
   const outputHint = step => {
-    if (!step.command) return 'Save the file, then choose Check lab to verify the complete result.';
+    if (!step.command) return 'Complete the file described above, then choose Check lab to verify it.';
     const matches = String(step.detail || '').match(/(?:The output|It must|The result|The mapping|The final|Confirm|Finally|must print|must contain|should show|should be)[^.?!]*(?:[.?!]|$)/gi);
     return matches?.at(-1)?.trim() || 'The command should complete without an error. Compare its output with the requirement above.';
   };
