@@ -30,7 +30,10 @@ test('catalog has unique, complete exercise metadata', () => {
       assert.ok(Array.isArray(lab.steps) && lab.steps.length > 0, `exercise has no steps: ${lab.id}`);
     }
   }
-  assert.equal(count, 1031);
+  const coreCount = tracks.filter(track => track.core !== false)
+    .flatMap(track => track.labs).length;
+  assert.equal(coreCount, 35);
+  assert.equal(count, 1035);
   assert.equal(labs.size, count);
 });
 
