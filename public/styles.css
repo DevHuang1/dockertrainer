@@ -631,3 +631,6 @@ html[data-mode="dark"] .step-hint-text .step-label { color: #f4d3a5; background:
 html[data-mode="dark"] .step-answer-box { background: #1d2a3a; border-color: #334b66; color: #cfdef2; }
 html[data-mode="dark"] .step-answer-box .step-label { color: #b9d7ff; background: #263b52; }
 html[data-mode="dark"] .step-answer-box pre { color: #d8e6f8; }
+html[data-mode="dark"] #lab-description,
+html[data-mode="dark"] .guide-intro { color: var(--muted); }
+html[data-mode="dark"] .command-code .token-command { color: var(--accent); }

@@ -76,6 +76,7 @@ function saveAppearance() {
 }
 function updateThemeToggle(dark) {
   themeToggle.setAttribute('aria-checked', String(dark));
+  themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
   themeToggle.querySelector('.theme-toggle-copy').textContent = dark ? 'Light mode' : 'Dark mode';
 }
 function applyAppearance() {
