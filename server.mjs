@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { WebSocket, WebSocketServer } from 'ws';
 import { databaseUrl, ensureProfile, getLearnerState, initDb, saveLearnerState } from './lib/db.mjs';
 import { labs, tracks } from './lib/labs.mjs';
+import { gradeRecall, recall } from './lib/recall.mjs';
 import { checkLab, environment, kubeContext } from './lib/checks.mjs';
 import { listFiles, loadFile, maxFileBytes, prepare, RequestError, resetWorkspace, saveFile, syncWorkspace, yamlDiagnostics } from './lib/workspace.mjs';
 
@@ -50,6 +51,28 @@ async function profileFor(req, res) {
 function normalizeState(body) {
   const text = (value, limit) => typeof value === 'string' ? value.slice(0, limit) : '';
   const list = (value, limit) => Array.isArray(value) ? value.filter(item => typeof item === 'string').slice(0, limit) : [];
+  const number = (value, max) => Number.isFinite(value) ? Math.max(0, Math.min(max, Math.floor(value))) : 0;
+  const flag = value => value === true;
+  const key = value => typeof value === 'string' ? value.slice(0, 180) : '';
+  const map = (value, limit, normalize) => {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
+    return Object.fromEntries(Object.entries(value).slice(0, limit)
+      .filter(([name]) => key(name) === name && name.length > 0)
+      .map(([name, entry]) => [name, normalize(entry && typeof entry === 'object' ? entry : {})]));
+  };
+  const records = map(body?.records, 1100, entry => ({
+    attempts: number(entry.attempts, 10000),
+    hints: number(entry.hints, 10000),
+    answers: number(entry.answers, 10000),
+    firstTry: flag(entry.firstTry),
+    strong: flag(entry.strong),
+    passedAt: number(entry.passedAt, Number.MAX_SAFE_INTEGER),
+  }));
+  const reviews = map(body?.reviews, 1100, entry => ({
+    due: number(entry.due, Number.MAX_SAFE_INTEGER),
+    stage: number(entry.stage, 5),
+    last: number(entry.last, Number.MAX_SAFE_INTEGER),
+  }));
   const activity = Array.isArray(body?.activity)
     ? body.activity.filter(entry => entry && typeof entry === 'object' &&
         typeof entry.action === 'string' && typeof entry.id === 'string' && typeof entry.title === 'string')
@@ -70,6 +93,8 @@ function normalizeState(body) {
     appearance,
     activity,
     memorized: list(body?.memorized, 2000),
+    records,
+    reviews,
   };
 }
 const token = randomBytes(32).toString('hex');
@@ -92,7 +117,11 @@ const staticFiles = new Map([
 ]);
 const catalog = tracks.map(track => ({
   ...track,
-  labs: track.labs.map(({ files, sample, solution, ...lab }) => ({ ...lab, sample: Boolean(sample) })),
+  labs: track.labs.map(({ files, sample, solution, ...lab }) => ({
+    ...lab,
+    sample: Boolean(sample),
+    recall: Object.hasOwn(recall, lab.id),
+  })),
 }));
 
 function reply(res, status, data) {
@@ -147,6 +176,18 @@ async function handle(req, res) {
       return reply(res, 200, state);
     }
     if (route === 'GET /api/environment') return reply(res, 200, await environment());
+    if (route === 'GET /api/recall') {
+      return reply(res, 200, Object.entries(recall)
+        .filter(([id]) => labs.has(id))
+        .map(([id, question]) => ({ id, title: labs.get(id).title, question: question.question })));
+    }
+    if (route === 'POST /api/recall/check') {
+      const body = await requestBody(req);
+      if (typeof body?.lab !== 'string' || typeof body?.answer !== 'string' || Buffer.byteLength(body.answer) > 4000) {
+        throw new RequestError(400, 'Enter a short answer before checking your recall.');
+      }
+      return reply(res, 200, gradeRecall(body.lab, body.answer));
+    }
     const lab = labs.get(url.searchParams.get('lab'));
     if (!lab) throw new RequestError(404, 'Choose a lab first.');
     if (route === 'POST /api/reset') {

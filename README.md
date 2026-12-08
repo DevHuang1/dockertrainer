@@ -64,7 +64,7 @@ The database tables are created automatically on first start.
 
 ## Find practice and review your work
 
-Use **Exercise library** to search by topic, level, or progress. **Ready on this machine** filters out labs with missing runtimes. On a small screen, open the learning tracks menu for the **Command bank** and **Activity tracker**. In the command bank, reveal a command, copy it, or open its related exercise. The tracker lets you revisit recent work. **Appearance** controls display mode, interface accents, and terminal colors.
+Use **Exercise library** to search by topic, level, or progress. **Ready on this machine** filters out labs with missing runtimes. On a small screen, open the learning tracks menu for the **Command bank** and **Activity tracker**. In the command bank, reveal a command, copy it, or open its related exercise. The tracker lets you revisit recent work and practice delayed recall: completed labs with a recall prompt come back after one day and then at longer intervals, and a wrong answer resets the schedule. Progress also counts labs solved without revealing a hint or answer. **Appearance** controls display mode, interface accents, and terminal colors.
 
 Drag the edge of the left learning-tracks sidebar, the left edge of the lab guide on wide screens, or the bottom edge of the terminal to resize the panes. Pane sizes are remembered in this browser.
 

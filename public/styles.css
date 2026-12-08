@@ -91,6 +91,7 @@ html[data-mode="dark"] .track-note { color: var(--muted); }
 .lab-link .lab-dot { width: 5px; height: 5px; border-radius: 50%; background: #a0a6b7; flex: 0 0 auto; }
 .lab-link[aria-current="page"] .lab-dot { background: #6757e6; }
 .lab-link .finished-icon { color: #28815f; }
+.lab-link .strong-icon { color: #9a5b09; }
 .sidebar-bottom { margin-top: auto; padding: 16px 14px 11px; }
 .progress-card { background: #f8f8fc; border: 1px solid #eaeaf3; border-radius: 10px; padding: 13px 12px 11px; }
 .progress-title { display: flex; align-items: center; gap: 7px; color: #33384e; font-size: .79rem; }
@@ -369,6 +370,16 @@ html[data-mode="dark"] .track-note { color: var(--muted); }
 .study-filters input { flex: 1; }
 #study-content { overflow: auto; }
 .study-summary { padding: 10px 18px; color: #596175; font-size: .85rem; }
+.recall-card { margin: 6px 18px 14px; padding: 14px 16px; border: 1px solid #dedaf3; border-radius: 10px; background: #faf9ff; }
+.recall-card p { margin: 8px 0 10px; font-size: .92rem; line-height: 1.5; }
+.recall-meta,.recall-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.recall-meta small { color: #6b6486; }
+.recall-card textarea { width: 100%; box-sizing: border-box; padding: 9px 10px; border: 1px solid #ccc6e5; border-radius: 7px; font: inherit; font-size: .88rem; resize: vertical; background: white; color: #24263a; }
+.recall-feedback { font-size: .85rem; color: #8a4a08; }
+.recall-feedback[data-passed="true"] { color: #1f7a55; }
+html[data-mode="dark"] .recall-card { background: var(--raised); border-color: var(--line); }
+html[data-mode="dark"] .recall-card textarea { background: var(--surface); color: var(--ink); border-color: var(--line); }
+html[data-mode="dark"] .recall-meta small { color: var(--muted); }
 .command-card { border-top: 1px solid #e7e8ed; padding: 12px 18px; }
 .command-card summary { cursor: pointer; line-height: 1.5; }
 .command-card small { color: #636e82; display: block; }

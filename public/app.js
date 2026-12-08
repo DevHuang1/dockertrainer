@@ -38,7 +38,8 @@ const state = {
   runtime: null, connection: 'idle', socket: null, linuxShell: 'host', platformView: savedPlatformView(),
   reconnectTimer: null, reconnectAttempt: 0,
   checked: null, checking: false, completed: new Set(), expandedTracks: new Set(),
-  activity: [], memorized: new Set(),
+  activity: [], memorized: new Set(), records: new Map(), reviews: new Map(),
+  recallQuestions: [], recallActive: '',
   latest: '', selection: '', demoPlayed: false,
   file: null, files: [], drafts: new Map(), editorVersion: 0, saving: false,
 };
@@ -254,6 +255,8 @@ function snapshotState() {
     appearance: Object.fromEntries(Object.entries(controls).map(([name, control]) => [name, control.value])),
     activity: state.activity.slice(0, 300),
     memorized: [...state.memorized],
+    records: Object.fromEntries(state.records),
+    reviews: Object.fromEntries(state.reviews),
   };
 }
 
@@ -295,6 +298,8 @@ function readLegacyState() {
     appearance,
     activity: storedList(activityKey).slice(0, 300),
     memorized: storedList(learnedKey),
+    records: {},
+    reviews: {},
   };
 }
 
@@ -302,11 +307,30 @@ function applyLearnerState(saved) {
   state.completed = new Set(Array.isArray(saved.completed) ? saved.completed.filter(id => typeof id === 'string') : []);
   state.activity = Array.isArray(saved.activity) ? saved.activity.filter(entry => entry && typeof entry === 'object').slice(0, 300) : [];
   state.memorized = new Set(Array.isArray(saved.memorized) ? saved.memorized.filter(example => typeof example === 'string') : []);
+  state.records = new Map(Object.entries(saved.records || {}).filter(([id]) => typeof id === 'string'));
+  state.reviews = new Map(Object.entries(saved.reviews || {}).filter(([id]) => typeof id === 'string'));
   for (const [name, control] of Object.entries(controls)) {
     const value = saved.appearance?.[name];
     if ([...control.options].some(option => option.value === value)) control.value = value;
   }
   applyAppearance();
+}
+
+const blankRecord = () => ({ attempts: 0, hints: 0, answers: 0, firstTry: false, strong: false, passedAt: 0 });
+function recordFor(id) {
+  return { ...blankRecord(), ...(state.records.get(id) || {}) };
+}
+function noteHelp(kind, amount = 1) {
+  const lab = state.lab;
+  if (!lab) return;
+  const record = recordFor(lab.id);
+  record[kind] += amount;
+  state.records.set(lab.id, record);
+  queueStateSave();
+}
+function scheduleRecall(id) {
+  if (!state.recallQuestions.some(question => question.id === id)) return;
+  state.reviews.set(id, { due: Date.now() + 24 * 60 * 60 * 1000, stage: 0, last: 0 });
 }
 
 async function loadLearnerState(profileId) {
@@ -315,7 +339,8 @@ async function loadLearnerState(profileId) {
   const legacyUsed = legacy.completed.length > 0 || Object.keys(legacy.appearance).length > 0 ||
     legacy.activity.length > 0 || legacy.memorized.length > 0;
   const serverUsed = saved.completed?.length > 0 || Object.keys(saved.appearance || {}).length > 0 ||
-    saved.activity?.length > 0 || saved.memorized?.length > 0;
+    saved.activity?.length > 0 || saved.memorized?.length > 0 ||
+    Object.keys(saved.records || {}).length > 0 || Object.keys(saved.reviews || {}).length > 0;
   const migrated = !serverUsed && localStorage.getItem(stateMarkerKey) !== profileId && legacyUsed;
   if (migrated) saved = legacy;
   applyLearnerState(saved);
@@ -368,8 +393,9 @@ function renderNavigation() {
         ${track.id === 'practice' ? `<p class="track-note">${shown.length ? count(shown.length, 'easiest remaining drill') : 'All practice drills complete'}</p>` : ''}
         ${shown.map(lab => {
         const completed = state.completed.has(lab.id);
+        const strong = Boolean(state.records.get(lab.id)?.strong);
         return `<button class="lab-link" type="button" data-lab="${lab.id}" ${lab === state.lab ? 'aria-current="page"' : ''}>
-          ${completed ? '<span class="finished-icon" aria-label="Completed">' + icon('check', 12) + '</span>' : '<i class="lab-dot"></i>'}
+          ${completed ? `<span class="${strong ? 'strong-icon' : 'finished-icon'}" aria-label="${strong ? 'Solved without help' : 'Completed'}" title="${strong ? 'Solved without help' : 'Completed'}">` + icon('check', 12) + '</span>' : '<i class="lab-dot"></i>'}
           <span>${escape(lab.title)}${track.id === 'practice' && lab.topic ? `<small class="lab-sub">${escape(lab.level)} · ${escape(lab.topic)}</small>` : ''}</span></button>`;
       }).join('')}${active || track.id === 'practice' ? '<button class="browse-track" data-library="'+track.id+'">Browse '+track.labs.length+' exercises</button>' : ''}</div>
     </div>`;
@@ -377,7 +403,8 @@ function renderNavigation() {
   const ids = state.tracks.filter(track => track.core !== false).flatMap(track => track.labs.map(lab => lab.id));
   const completed = ids.filter(id => state.completed.has(id)).length;
   $('progress-count').textContent = `${completed} / ${ids.length} core`;
-  $('progress-label').textContent = count(completed, 'core lab') + ' completed';
+  const strong = ids.filter(id => state.records.get(id)?.strong).length;
+  $('progress-label').textContent = count(completed, 'core lab') + ' completed · ' + strong + ' without help';
   const progress = document.querySelector('.progress-meter');
   progress.setAttribute('aria-valuemax', ids.length);
   progress.setAttribute('aria-valuenow', completed);
@@ -927,7 +954,17 @@ async function checkCurrentLab() {
   renderCheck();
   try {
     const result = await api('check', { lab: lab.id, method: 'POST' });
-    recordActivity(result.passed ? 'Passed check' : 'Attempted check', lab);
+    const record = recordFor(lab.id);
+    record.attempts += 1;
+    const firstPass = result.passed && !record.passedAt;
+    if (firstPass) {
+      record.passedAt = Date.now();
+      record.firstTry = record.attempts === 1 && record.hints === 0 && record.answers === 0;
+      record.strong = record.firstTry;
+      scheduleRecall(lab.id);
+    }
+    state.records.set(lab.id, record);
+    recordActivity(result.passed ? (record.firstTry ? 'Passed check without help' : 'Passed check') : 'Attempted check', lab);
     if (result.passed) {
       state.completed.add(lab.id);
       queueStateSave();
@@ -993,20 +1030,41 @@ function recordActivity(action, lab) {
   queueStateSave();
 }
 
+const recallHours = [24, 72, 168, 336, 720];
+function recallPool() {
+  return state.recallQuestions.filter(question => state.completed.has(question.id));
+}
+function activeRecall() {
+  const pool = recallPool();
+  const due = pool.find(question => (state.reviews.get(question.id)?.due || 0) <= Date.now());
+  return pool.find(question => question.id === state.recallActive) || due || pool[0] || null;
+}
+function renderActivity() {
+  const activity = state.activity;
+  const today = new Date().toDateString();
+  const todayCount = activity.filter(entry => new Date(entry.at).toDateString() === today).length;
+  const pool = recallPool();
+  const due = pool.filter(question => (state.reviews.get(question.id)?.due || 0) <= Date.now()).length;
+  const question = activeRecall();
+  const isDue = question && (state.reviews.get(question.id)?.due || 0) <= Date.now();
+  const card = question ? `<section class="recall-card" aria-label="Delayed recall practice">
+    <div class="recall-meta"><small>${isDue ? 'Due now' : 'Extra practice'} · ${escape(question.title)}</small><button class="button" type="button" data-recall-skip>Next question</button></div>
+    <p>${escape(question.question)}</p>
+    <textarea id="recall-answer" rows="3" aria-label="Your answer" placeholder="Explain it in your own words"></textarea>
+    <div class="recall-actions"><button class="button primary-light" type="button" data-recall-check="${escape(question.id)}">Check recall</button><button class="button" type="button" data-recall-open="${escape(question.id)}">Open lab</button></div>
+    <p id="recall-feedback" class="recall-feedback" hidden></p>
+  </section>` : '<p class="study-summary">Complete a lab with a recall prompt to start spaced practice.</p>';
+  $('study-content').innerHTML = `<div class="study-summary">${todayCount} actions today · ${state.completed.size} exercises completed · ${due} recall due</div>` +
+    card + activity.map(entry => `<button class="exercise-row" data-resume="${escape(entry.id)}"><span><small>${escape(entry.action)} · ${escape(new Date(entry.at).toLocaleString())}</small><strong>${escape(entry.title)}</strong></span><span>Open</span></button>`).join('');
+}
 function openStudy(view) {
   closeSidebar();
   const bank = view === 'bank';
   $('study-title').textContent = bank ? 'Command bank' : 'Activity tracker';
-  $('study-description').textContent = bank ? 'Recall the command, then reveal it and mark what you know.' : 'Your last 300 learning actions on this browser.';
+  $('study-description').textContent = bank ? 'Recall the command, then reveal it and mark what you know.' : 'Recent actions and delayed recall practice.';
   $('bank-filters').hidden = !bank;
   if (bank) renderBank();
-  else {
-    const activity = state.activity;
-    const today = new Date().toDateString();
-    const todayCount = activity.filter(entry => new Date(entry.at).toDateString() === today).length;
-    $('study-content').innerHTML = `<div class="study-summary">${todayCount} actions today · ${state.completed.size} exercises completed</div>` +
-      activity.map(entry => `<button class="exercise-row" data-resume="${escape(entry.id)}"><span><small>${escape(entry.action)} · ${escape(new Date(entry.at).toLocaleString())}</small><strong>${escape(entry.title)}</strong></span><span>Open</span></button>`).join('');
-  }
+  else renderActivity();
   $('study').showModal();
 }
 function renderBank() {
@@ -1043,6 +1101,48 @@ $('study-content').addEventListener('click', async event => {
       selection.addRange(range);
       button.textContent = 'Selected · press Ctrl+C or ⌘C';
     }
+  }
+  if (button.hasAttribute('data-recall-check')) {
+    const id = button.dataset.recallCheck;
+    const answer = $('recall-answer')?.value || '';
+    try {
+      const result = await api('recall/check', { method: 'POST', data: { lab: id, answer } });
+      const review = state.reviews.get(id) || { due: 0, stage: 0, last: 0 };
+      review.stage = result.passed ? Math.min(review.stage + 1, recallHours.length - 1) : 0;
+      review.due = Date.now() + recallHours[review.stage] * 60 * 60 * 1000;
+      review.last = Date.now();
+      state.reviews.set(id, review);
+      const record = recordFor(id);
+      record.strong = result.passed;
+      state.records.set(id, record);
+      queueStateSave();
+      const feedback = $('recall-feedback');
+      if (feedback) {
+        feedback.hidden = false;
+        feedback.dataset.passed = String(result.passed);
+        feedback.textContent = result.passed
+          ? `${result.message} Next review in ${recallHours[review.stage]} hours.`
+          : `${result.message} Try again tomorrow.`;
+      }
+      renderNavigation();
+    } catch (error) {
+      const feedback = $('recall-feedback');
+      if (feedback) { feedback.hidden = false; feedback.dataset.passed = 'false'; feedback.textContent = error.message; }
+    }
+    return;
+  }
+  if (button.hasAttribute('data-recall-skip')) {
+    const pool = recallPool();
+    const current = activeRecall()?.id;
+    const index = pool.findIndex(question => question.id === current);
+    state.recallActive = pool[(index + 1) % pool.length]?.id || '';
+    renderActivity();
+    return;
+  }
+  if (button.dataset.recallOpen) {
+    $('study').close();
+    selectLab(button.dataset.recallOpen);
+    return;
   }
   if (button.dataset.resume) {
     $('study').close();
@@ -1162,6 +1262,7 @@ document.addEventListener('click', event => {
     const panelAttribute = kind === 'hints' ? 'data-hint-panel' : 'data-answer-panel';
     const toggleAttribute = kind === 'hints' ? 'data-hint' : 'data-answer';
     const panels = document.querySelectorAll(`[${panelAttribute}]`);
+    const revealed = open ? [...panels].filter(panel => panel.hidden).length : 0;
     panels.forEach(panel => { panel.hidden = !open; });
     document.querySelectorAll(`[${toggleAttribute}]`).forEach(toggle => {
       toggle.setAttribute('aria-expanded', String(open));
@@ -1172,6 +1273,7 @@ document.addEventListener('click', event => {
     button.textContent = kind === 'hints'
       ? (open ? 'Hide all hints' : 'Show all hints')
       : (open ? 'Hide all answers' : 'Show all answers');
+    if (revealed) noteHelp(kind === 'hints' ? 'hints' : 'answers', revealed);
   }
   if (button.hasAttribute('data-hint')) {
     const panel = document.getElementById(`hint-${button.dataset.hint}`);
@@ -1180,6 +1282,7 @@ document.addEventListener('click', event => {
       panel.hidden = !open;
       button.setAttribute('aria-expanded', String(open));
       button.textContent = open ? 'Hide hint' : 'Small hint';
+      if (open) noteHelp('hints');
     }
   }
   if (button.hasAttribute('data-answer')) {
@@ -1189,6 +1292,7 @@ document.addEventListener('click', event => {
       panel.hidden = !open;
       button.setAttribute('aria-expanded', String(open));
       button.textContent = open ? 'Hide answer' : 'Show answer';
+      if (open) noteHelp('answers');
     }
   }
   if (button.hasAttribute('data-command')) insertCommand(state.lab.steps[Number(button.dataset.command)].command);
@@ -1343,6 +1447,7 @@ try {
   state.tracks = session.tracks;
   state.profileId = session.profileId;
   await loadLearnerState(session.profileId);
+  state.recallQuestions = await api('recall');
   const recent = state.activity.find(entry => entry?.id);
   chooseLab(location.hash.slice(1) || recent?.id || 'missing-file');
   if (!state.lab) chooseLab('missing-file');

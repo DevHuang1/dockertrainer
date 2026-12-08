@@ -27,7 +27,11 @@ They were useful for repetition, but they did not test project judgment, failure
 
 ## Lab map
 
-The 100-lab core includes the original scenario labs, 8 Real-World Projects, and 61 production-readiness reviews across Docker, Kubernetes, CI/CD, Git, Cloud & Infrastructure, Observability, Networking, and Databases.
+The 100-lab core includes the original scenario labs, 8 Real-World Projects, and 61 production-readiness reviews across Docker, Kubernetes, CI/CD, Git, Cloud & Infrastructure, Observability, Networking, and Databases. Eight of those reviews are symptom-first diagnostics: they start with a reported failure, ask for a written diagnosis, and verify the outcome with checks that accept more than one safe fix.
+
+## Learning loop
+
+Progress distinguishes completion from retention. A lab counts as **without help** only when it passed on the first check with no hint or answer revealed. Completed labs with a recall prompt return in the Activity tracker after one day, then three, seven, fourteen, and thirty days. A wrong recall resets the interval and removes the without-help mark, so the progress line reflects what you can still explain, not just what you once finished.
 
 ### Linux Essentials (4)
 - Find and fix a missing file
