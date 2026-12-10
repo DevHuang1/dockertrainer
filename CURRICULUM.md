@@ -27,7 +27,7 @@ They were useful for repetition, but they did not test project judgment, failure
 
 ## Lab map
 
-The 100-lab core includes the original scenario labs, 8 Real-World Projects, and 61 production-readiness reviews across Docker, Kubernetes, CI/CD, Git, Cloud & Infrastructure, Observability, Networking, and Databases. Eight of those reviews are symptom-first diagnostics: they start with a reported failure, ask for a written diagnosis, and verify the outcome with checks that accept more than one safe fix.
+The 100-lab core includes the original scenario labs, 10 Real-World Projects, and 55 production-readiness reviews across Docker, Kubernetes, CI/CD, Git, Cloud & Infrastructure, Observability, Networking, and Databases. Eight of those reviews are symptom-first diagnostics: they start with a reported failure, ask for a written diagnosis, and verify the outcome with checks that accept more than one safe fix. The Compose-first path converts a `docker run` command into a loopback-bound `compose.yaml` with `restart: unless-stopped`, a health check, and log rotation, then rehearses day-two operations (`up -d`, `ps`, `logs`, `exec`, `down`) before the Ubuntu VPS labs cover key-only SSH with a sudo user, UFW, systemd units, unattended security updates, and DNS.
 
 ## Learning loop
 
@@ -69,7 +69,7 @@ Progress distinguishes completion from retention. A lab counts as **without help
 - Triage a checkout availability breach
 - Restore the last consistent inventory snapshot
 
-### Ubuntu VPS Operations (7)
+### Ubuntu VPS Operations (11)
 - Accept a newly provisioned Ubuntu VPS
 - Review a static address before a maintenance window
 - Rehearse a web health check before cutover
@@ -77,8 +77,12 @@ Progress distinguishes completion from retention. A lab counts as **without help
 - Verify a configuration backup before restoring it
 - Audit UFW firewall rules before launch
 - Fix a 502 Bad Gateway on a reverse proxy
+- Harden remote access with keys and a sudo user — key-only SSH, no root or password login, named sudoer
+- Repair a systemd unit for a static site — journal triage with the exact `203/EXEC` status token
+- Set a safe unattended-upgrades policy — security updates daily, no automatic reboot, mail notification
+- Publish the status host in DNS — A record with a short cutover TTL
 
-### Real-World Projects (8)
+### Real-World Projects (10)
 - **Make a Compose stack production-ready** — named volume, health check, restart policy, live container inspection, persistence proof. Requires Docker Compose.
 - **Run a checkout incident game day** — alert/log/metric correlation, error-rate calculation, mitigation choice, timeline, postmortem, action items.
 - **Resolve a checkout merge conflict and tag a release** — real branches, conflict resolution, release test, annotated tag. Requires Git.
@@ -87,6 +91,8 @@ Progress distinguishes completion from retention. A lab counts as **without help
 - **Wire a checkout metric into Prometheus** — scrape job, target health, counter query, handoff receipt. Requires Docker Compose.
 - **Recover a stuck local service port** — address-in-use diagnosis, lsof ownership, process stop, port move, HTTP verification.
 - **Back up and verify your Stacklab state** — discover the live PostgreSQL container, `pg_dump`, disposable restore, source/restore count comparison, receipt. Requires Docker.
+- **Convert docker run into a production Compose service** — loopback bind `127.0.0.1:18080:80`, `restart: unless-stopped`, HTTP health check, bounded logs, live `docker compose ps` health proof. Requires Docker Compose.
+- **Practice Compose day-two operations** — `up -d`, `ps`, `logs`, `exec`, `down` against a small stack, with a handoff receipt. Requires Docker Compose.
 
 ## Research basis
 

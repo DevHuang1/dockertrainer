@@ -9,7 +9,8 @@ import { checkExercise } from '../lib/exercises.mjs';
 const iniSections = { 'site-ini': 'site', 'service-ini': 'Service', 'proxy-ini': 'proxy' };
 
 function solutionText(solution) {
-  if (solution.format === 'text' || solution.format === 'bytes' || solution.format === 'contains') return String(solution.expected);
+  if (solution.format === 'text' || solution.format === 'bytes' || solution.format === 'contains' ||
+    (solution.format === 'assertions' && solution.doc === 'text')) return String(solution.expected);
   if (iniSections[solution.format]) {
     return `[${iniSections[solution.format]}]\n` +
       Object.entries(solution.expected).map(([key, value]) => `${key} = ${value}`).join('\n') + '\n';
@@ -51,5 +52,5 @@ test('every declared solution component passes its checker', async () => {
       assert.equal(result.passed, true, `${lab.id}/${solution.name}: ${result.message}`);
     }
   }
-  assert.equal(components, 1100);
+  assert.equal(components, 1102);
 });
